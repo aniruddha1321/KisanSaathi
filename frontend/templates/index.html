@@ -1,0 +1,3931 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <meta name="theme-color" content="#14532d" />
+  <title>KisanSaathi+</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --g1: #14532d;
+      --g2: #166534;
+      --g3: #15803d;
+      --g4: #16a34a;
+      --g5: #22c55e;
+      --g6: #bbf7d0;
+      --g7: #dcfce7;
+      --g8: #f0fdf4;
+      --amber: #d97706;
+      --amber-l: #fef3c7;
+      --amber-d: #92400e;
+      --blue: #1d4ed8;
+      --blue-l: #dbeafe;
+      --red: #dc2626;
+      --red-l: #fee2e2;
+      --purple: #7c3aed;
+      --purple-l: #ede9fe;
+      --text: #0f172a;
+      --text2: #475569;
+      --text3: #94a3b8;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --border2: #cbd5e1;
+      --r: 16px;
+      --r-sm: 10px;
+      --r-lg: 24px;
+      --r-xl: 32px;
+      --sh1: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .04);
+      --sh2: 0 4px 16px rgba(0, 0, 0, .1), 0 2px 6px rgba(0, 0, 0, .06);
+      --sh3: 0 10px 40px rgba(0, 0, 0, .12), 0 4px 16px rgba(0, 0, 0, .08);
+      --top-h: 60px;
+      --side-w: 240px;
+      --nav-h: 68px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%;
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased
+    }
+
+    /* ═══ PAGES ═══ */
+    .page {
+      display: none
+    }
+
+    #pg-lang.on {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2d1a 0%, #14532d 40%, #166534 70%, #1a7a3f 100%);
+      position: relative;
+      overflow: hidden
+    }
+
+    #pg-lang::before {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .03);
+      top: -200px;
+      right: -200px;
+      pointer-events: none
+    }
+
+    #pg-lang::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, .06);
+      bottom: 0;
+      left: -100px;
+      pointer-events: none
+    }
+
+    /* ═══ LANGUAGE PAGE ═══ */
+    .splash-top {
+      text-align: center;
+      padding: 56px 24px 32px;
+      color: #fff;
+      position: relative;
+      z-index: 1
+    }
+
+    .splash-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, .12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-size: .75rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .85);
+      margin-bottom: 20px;
+      letter-spacing: .5px
+    }
+
+    .splash-logo {
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      margin-bottom: 8px;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .3))
+    }
+
+    .splash-h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #fff 0%, #bbf7d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .splash-sub {
+      font-size: clamp(.9rem, 2.5vw, 1.05rem);
+      color: rgba(255, 255, 255, .65);
+      margin-top: 8px;
+      font-weight: 400
+    }
+
+    .lang-sheet {
+      flex: 1;
+      width: 100%;
+      background: var(--surface);
+      border-radius: 32px 32px 0 0;
+      padding: 28px 20px 36px;
+      overflow-y: auto;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 -4px 40px rgba(0, 0, 0, .2)
+    }
+
+    .lang-prompt {
+      text-align: center;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--text3);
+      margin-bottom: 18px;
+      letter-spacing: .8px;
+      text-transform: uppercase
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto
+    }
+
+    .lc {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 8px;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 76px;
+      transition: all .2s cubic-bezier(.4, 0, .2, 1)
+    }
+
+    .lc:hover {
+      border-color: var(--g4);
+      background: var(--g7);
+      transform: translateY(-3px);
+      box-shadow: var(--sh2)
+    }
+
+    .lc.sel {
+      border-color: var(--g4);
+      background: linear-gradient(135deg, var(--g7), var(--g8));
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, .2), var(--sh1)
+    }
+
+    .lc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .5px;
+      color: var(--g3);
+      background: var(--g7);
+      border-radius: 6px;
+      padding: 3px 8px;
+      min-width: 32px;
+      line-height: 1
+    }
+
+    .lc.sel .lc-badge {
+      background: var(--g3);
+      color: #fff
+    }
+
+    .lc-name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .lc-en {
+      font-size: .65rem;
+      color: var(--text3);
+      font-weight: 500
+    }
+
+    .cta-wrap {
+      max-width: 400px;
+      margin: 0 auto
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 17px;
+      background: linear-gradient(135deg, var(--g3), var(--g4));
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(22, 163, 74, .4);
+      transition: all .2s;
+      font-family: inherit;
+      letter-spacing: .2px
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(22, 163, 74, .5)
+    }
+
+    .cta-btn:active {
+      transform: translateY(0)
+    }
+
+    .lang-note {
+      text-align: center;
+      font-size: .72rem;
+      color: var(--text3);
+      margin-top: 12px
+    }
+
+    /* ═══ MAIN APP ═══ */
+    #pg-app {
+      min-height: 100vh;
+      display: none;
+      flex-direction: column
+    }
+
+    #pg-app.on {
+      display: flex
+    }
+
+    /* TOPBAR */
+    #topbar {
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      height: var(--top-h);
+      background: var(--g1);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 20px;
+      flex-shrink: 0
+    }
+
+    .top-logo {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      letter-spacing: -.3px
+    }
+
+    .top-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--g4), var(--g5));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 50px;
+      padding: 5px 12px;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      transition: all .15s;
+      white-space: nowrap
+    }
+
+    .lang-pill {
+      background: rgba(255, 255, 255, .1);
+      color: rgba(255, 255, 255, .9);
+      border: 1px solid rgba(255, 255, 255, .15)
+    }
+
+    .lang-pill:hover {
+      background: rgba(255, 255, 255, .18)
+    }
+
+    .role-pill {
+      background: linear-gradient(135deg, var(--amber), #f59e0b);
+      color: #fff
+    }
+
+    .role-pill:hover {
+      filter: brightness(1.1)
+    }
+
+    /* LAYOUT */
+    #main-content {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative
+    }
+
+    #side-nav {
+      display: none
+    }
+
+    #screens-wrap {
+      flex: 1;
+      min-width: 0;
+      overflow-y: auto;
+      padding-bottom: calc(var(--nav-h)+12px)
+    }
+
+    @media(min-width:768px) {
+      #bottom-nav {
+        display: none !important
+      }
+
+      #screens-wrap {
+        padding-bottom: 24px
+      }
+
+      #side-nav {
+        display: flex !important;
+        flex-direction: column;
+        width: var(--side-w);
+        flex-shrink: 0;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 8px 12px 20px;
+        overflow-y: auto;
+        height: 100%;
+        align-self: stretch;
+      }
+    }
+
+    #guide-sidebar {
+      display: none
+    }
+
+    @media(min-width:1100px) {
+      #guide-sidebar {
+        display: flex !important;
+        flex-direction: column;
+        width: 320px;
+        flex-shrink: 0;
+        background: var(--surface);
+        border-left: 1px solid var(--border);
+        padding: 18px 16px 16px;
+        overflow-y: auto;
+        height: 100%;
+        align-self: stretch;
+      }
+    }
+
+    /* SIDE NAV */
+    .nav-section-label {
+      font-size: .65rem;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      padding: 0 12px;
+      margin: 16px 0 6px
+    }
+
+    .nav-section-label:first-child,
+    .nav-section-label:first-of-type {
+      margin-top: 10px
+    }
+
+    .sni-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      background: none;
+      border-radius: var(--r-sm);
+      font-size: .87rem;
+      font-family: inherit;
+      color: var(--text2);
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-weight: 500;
+      transition: all .15s;
+      margin-bottom: 2px;
+      position: relative
+    }
+
+    .sni-item:hover {
+      background: var(--g7);
+      color: var(--g2)
+    }
+
+    .sni-item.active {
+      background: linear-gradient(135deg, var(--g7), var(--g8));
+      color: var(--g2);
+      font-weight: 700
+    }
+
+    .sni-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 3px;
+      background: var(--g3);
+      border-radius: 0 3px 3px 0
+    }
+
+    .sni-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text3);
+      flex-shrink: 0;
+      background: var(--bg)
+    }
+
+    .sni-item.active .sni-icon {
+      background: var(--g6);
+      color: var(--g2)
+    }
+
+    .side-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0
+    }
+
+    /* BOTTOM NAV */
+    #bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: stretch;
+      z-index: 200;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, .08)
+    }
+
+    .nav-tab {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text3);
+      font-size: .65rem;
+      font-weight: 600;
+      transition: all .15s;
+      padding: 4px 2px
+    }
+
+    .nav-tab .nt-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      transition: transform .15s;
+      color: var(--text3)
+    }
+
+    .nav-tab.active {
+      color: var(--g3)
+    }
+
+    .nav-tab.active .nt-icon {
+      color: var(--g3)
+    }
+
+    .nav-tab .nt-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--g4);
+      margin-top: 1px;
+      opacity: 0
+    }
+
+    .nav-tab.active .nt-dot {
+      opacity: 1
+    }
+
+    /* SCREENS */
+    .screen {
+      display: none
+    }
+
+    .screen.on {
+      display: block
+    }
+
+    /* ═══ HOME SCREEN ═══ */
+    .home-hero {
+      background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 60%, #1a7a3f 100%);
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap
+    }
+
+    .home-hero::before {
+      content: '';
+      position: absolute;
+      right: -20px;
+      top: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .05);
+      pointer-events: none
+    }
+
+    .home-hero::after {
+      content: '';
+      position: absolute;
+      right: 80px;
+      bottom: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, .08);
+      pointer-events: none
+    }
+
+    .hero-content {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+      z-index: 2
+    }
+
+    .hero-greeting {
+      font-size: .75rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, .6);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 4px
+    }
+
+    .hero-name {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -.5px
+    }
+
+    .hero-sub {
+      font-size: .87rem;
+      color: rgba(255, 255, 255, .75);
+      margin-top: 4px
+    }
+
+    .hero-weather {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 50px;
+      padding: 5px 12px;
+      font-size: .75rem;
+      color: rgba(255, 255, 255, .85);
+      margin-top: 12px
+    }
+
+    /* Voice action button inside hero banner */
+    .hero-voice-cta {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, .16);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, .28);
+      border-radius: 50px;
+      padding: 8px 20px 8px 10px;
+      cursor: pointer;
+      transition: all .25s ease;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+      user-select: none
+    }
+
+    .hero-voice-cta:hover {
+      background: rgba(255, 255, 255, .26);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .22)
+    }
+
+    .hero-voice-cta:active {
+      transform: translateY(0)
+    }
+
+    .hvc-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, .4);
+      animation: pulse-glow 2.5s infinite
+    }
+
+    @keyframes pulse-glow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, .6)
+      }
+
+      70% {
+        box-shadow: 0 0 0 12px rgba(34, 197, 94, 0)
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0)
+      }
+    }
+
+    .hvc-title {
+      font-size: .9rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2
+    }
+
+    .hvc-sub {
+      font-size: .7rem;
+      color: rgba(255, 255, 255, .85);
+      margin-top: 2px;
+      font-weight: 500
+    }
+
+    .home-body {
+      padding: 20px 20px 24px
+    }
+
+    /* GUIDE SIDEBAR STYLING */
+    .guide-hdr {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .guide-hdr-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--g7);
+      color: var(--g2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .guide-title {
+      font-size: .92rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.2px
+    }
+
+    .guide-subtitle {
+      font-size: .7rem;
+      color: var(--text3);
+      margin-top: 1px
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 10px 12px;
+      transition: all .15s
+    }
+
+    .guide-step:hover {
+      border-color: var(--g5);
+      background: #fff;
+      box-shadow: var(--sh1)
+    }
+
+    .gs-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-size: .72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .gs-body {
+      flex: 1;
+      min-width: 0
+    }
+
+    .gs-title {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px
+    }
+
+    .gs-desc {
+      font-size: .72rem;
+      color: var(--text2);
+      line-height: 1.4
+    }
+
+    .guide-box {
+      background: linear-gradient(135deg, var(--g7), var(--g8));
+      border: 1.5px solid var(--g6);
+      border-radius: var(--r-sm);
+      padding: 12px 14px;
+      margin-bottom: 14px
+    }
+
+    .gb-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--g2);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .4px
+    }
+
+    .guide-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .g-chip {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--g6);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: .72rem;
+      color: var(--g2);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .15s
+    }
+
+    .g-chip:hover {
+      background: var(--g3);
+      color: #fff;
+      border-color: var(--g3)
+    }
+
+    .guide-features {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border)
+    }
+
+    .gf-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 4px 9px;
+      font-size: .65rem;
+      font-weight: 600;
+      color: var(--text2)
+    }
+
+    /* Voice search bar (like Google) */
+    .voice-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      padding: 6px 8px 6px 18px;
+      margin-bottom: 8px;
+      transition: all .2s;
+      box-shadow: var(--sh1);
+      position: relative
+    }
+
+    .voice-search-bar:focus-within {
+      border-color: var(--g4);
+      box-shadow: 0 0 0 3.5px rgba(22, 163, 74, .15)
+    }
+
+    .voice-search-bar.listening {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3.5px rgba(239, 68, 68, .25);
+      background: #fffbfb
+    }
+
+    .vsb-search-icon {
+      color: var(--text3);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0
+    }
+
+    .vsb-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: .92rem;
+      font-family: inherit;
+      color: var(--text);
+      font-weight: 500;
+      padding: 7px 0;
+      min-width: 0
+    }
+
+    .vsb-input::placeholder {
+      color: var(--text3);
+      font-weight: 400
+    }
+
+    .vsb-mic {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--g3), var(--g4));
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all .2s;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, .3)
+    }
+
+    .vsb-mic:hover {
+      transform: scale(1.06);
+      filter: brightness(1.08)
+    }
+
+    .vsb-mic.listening {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 0 0 4px rgba(239, 68, 68, .3);
+      animation: pulse-red 1.2s infinite
+    }
+
+    @keyframes pulse-red {
+      0% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.08)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    .vsb-send-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--g7);
+      border: none;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--g2);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all .2s
+    }
+
+    .vsb-send-btn:hover {
+      background: var(--g3);
+      color: #fff
+    }
+
+    .vsb-quick-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 0 4px
+    }
+
+    .vqc-label {
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-right: 2px
+    }
+
+    .vqc-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 5px 12px;
+      font-size: .72rem;
+      color: var(--text2);
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .15s
+    }
+
+    .vqc-btn:hover {
+      background: var(--g7);
+      border-color: var(--g5);
+      color: var(--g2)
+    }
+
+    /* Section */
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px
+    }
+
+    .sec-title {
+      font-size: .7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--text3)
+    }
+
+    .sec-link {
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--g3);
+      cursor: pointer
+    }
+
+    /* SVG icon helpers */
+    .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      vertical-align: middle
+    }
+
+    .icon svg {
+      display: block
+    }
+
+    .icon-sm svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .icon-md svg {
+      width: 20px;
+      height: 20px
+    }
+
+    .icon-lg svg {
+      width: 24px;
+      height: 24px
+    }
+
+    .icon-xl svg {
+      width: 28px;
+      height: 28px
+    }
+
+    /* Quick action cards - single horizontal row */
+    .qa-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px
+    }
+
+    @media(max-width:767px) {
+      .qa-row {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch
+      }
+
+      .qa-row::-webkit-scrollbar {
+        display: none
+      }
+
+      .qa-card {
+        flex: 0 0 148px;
+        min-width: 148px
+      }
+    }
+
+    .qa-card {
+      border-radius: var(--r);
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: all .2s;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden
+    }
+
+    .qa-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--sh3)
+    }
+
+    .qa-card:active {
+      transform: translateY(-1px)
+    }
+
+    .qa-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      color: #fff
+    }
+
+    .qa-title {
+      font-size: .87rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px
+    }
+
+    .qa-sub {
+      font-size: .7rem;
+      color: rgba(255, 255, 255, .75);
+      line-height: 1.4
+    }
+
+    .qa-equip {
+      background: linear-gradient(135deg, #166534, #15803d)
+    }
+
+    .qa-labour {
+      background: linear-gradient(135deg, #b45309, #d97706)
+    }
+
+    .qa-bookings {
+      background: linear-gradient(135deg, #1e40af, #2563eb)
+    }
+
+    .qa-owner {
+      background: linear-gradient(135deg, #6b21a8, #7c3aed)
+    }
+
+    .qa-watermark {
+      position: absolute;
+      right: -10px;
+      bottom: -10px;
+      opacity: .14;
+      pointer-events: none;
+      color: #fff
+    }
+
+    .qa-watermark svg {
+      width: 76px;
+      height: 76px;
+      display: block
+    }
+
+    /* Activity */
+    .activity-card {
+      background: var(--surface);
+      border-radius: var(--r);
+      box-shadow: var(--sh1);
+      overflow: hidden;
+      margin-bottom: 20px
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .activity-item:last-child {
+      border-bottom: none
+    }
+
+    .act-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0
+    }
+
+    .act-dot.eq {
+      background: var(--g7)
+    }
+
+    .act-dot.lb {
+      background: var(--amber-l)
+    }
+
+    .act-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .act-title {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .act-sub {
+      font-size: .72rem;
+      color: var(--text3);
+      margin-top: 1px
+    }
+
+    .act-time {
+      font-size: .7rem;
+      color: var(--text3);
+      flex-shrink: 0
+    }
+
+    /* ═══ STATUS BADGES ═══ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 50px;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .3px
+    }
+
+    .badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .badge-open {
+      background: var(--blue-l);
+      color: var(--blue)
+    }
+
+    .badge-open::before {
+      background: var(--blue)
+    }
+
+    .badge-confirmed {
+      background: var(--g7);
+      color: var(--g2)
+    }
+
+    .badge-confirmed::before {
+      background: var(--g4)
+    }
+
+    .badge-completed {
+      background: var(--purple-l);
+      color: var(--purple)
+    }
+
+    .badge-completed::before {
+      background: var(--purple)
+    }
+
+    .badge-open-plain {
+      background: var(--blue-l);
+      color: var(--blue)
+    }
+
+    /* ═══ PAGE HEADER ═══ */
+    .pg-wrap {
+      padding: 20px
+    }
+
+    .pg-hdr {
+      margin-bottom: 20px
+    }
+
+    .pg-hdr-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px
+    }
+
+    .pg-hdr-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .pg-hdr h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -.4px
+    }
+
+    .pg-hdr p {
+      font-size: .82rem;
+      color: var(--text2);
+      margin-top: 2px
+    }
+
+    /* ═══ CARDS ═══ */
+    .card {
+      background: var(--surface);
+      border-radius: var(--r);
+      padding: 16px;
+      box-shadow: var(--sh1);
+      margin-bottom: 14px;
+      border: 1px solid var(--border)
+    }
+
+    .card-title {
+      font-size: .87rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px
+    }
+
+    /* Voice banner (compact, in forms) */
+    .voice-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--g7), var(--g8));
+      border: 1.5px solid var(--g6);
+      border-radius: var(--r-sm);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      transition: all .2s
+    }
+
+    .voice-banner:hover {
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, .12)
+    }
+
+    .vb-dot {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--g3), var(--g4));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0
+    }
+
+    .vb-t {
+      flex: 1
+    }
+
+    .vb-title {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--g2)
+    }
+
+    .vb-sub {
+      font-size: .7rem;
+      color: var(--text3);
+      margin-top: 1px
+    }
+
+    .vb-arr {
+      color: var(--text3);
+      font-size: .9rem
+    }
+
+    /* ═══ FORMS ═══ */
+    .form-section {
+      margin-bottom: 20px
+    }
+
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--text3);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: .5px
+    }
+
+    .form-row {
+      display: grid;
+      gap: 12px
+    }
+
+    .form-row.col2 {
+      grid-template-columns: 1fr 1fr
+    }
+
+    .finput {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 11px 14px;
+      font-size: .9rem;
+      font-family: inherit;
+      outline: none;
+      transition: all .2s;
+      background: #fff;
+      color: var(--text);
+      font-weight: 500
+    }
+
+    .finput:focus {
+      border-color: var(--g4);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, .12)
+    }
+
+    .finput::placeholder {
+      color: var(--text3);
+      font-weight: 400
+    }
+
+    .finput.has-mic {
+      padding-right: 42px
+    }
+
+    .fselect {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 11px 14px;
+      font-size: .9rem;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all .2s;
+      font-weight: 500
+    }
+
+    .fselect:focus {
+      border-color: var(--g4);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, .12)
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center
+    }
+
+    .mic-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text3);
+      padding: 4px;
+      border-radius: 50%;
+      transition: all .15s
+    }
+
+    .mic-btn:hover {
+      background: var(--g7);
+      color: var(--g3)
+    }
+
+    .mic-btn.active {
+      color: var(--red);
+      animation: mp .9s ease-in-out infinite
+    }
+
+    @keyframes mp {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .4
+      }
+    }
+
+    /* Chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px
+    }
+
+    .chip {
+      padding: 7px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 50px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fff;
+      font-family: inherit;
+      transition: all .15s;
+      user-select: none;
+      color: var(--text2)
+    }
+
+    .chip:hover {
+      border-color: var(--g4);
+      color: var(--g3);
+      background: var(--g7)
+    }
+
+    .chip.sel {
+      border-color: var(--g4);
+      background: var(--g7);
+      color: var(--g2)
+    }
+
+    .chip.amber {
+      border-color: #fcd34d
+    }
+
+    .chip.amber.sel {
+      border-color: var(--amber);
+      background: var(--amber-l);
+      color: var(--amber-d)
+    }
+
+    /* Stepper */
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-sm);
+      overflow: hidden
+    }
+
+    .step-btn {
+      background: var(--bg);
+      border: none;
+      width: 40px;
+      height: 40px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      transition: background .15s;
+      font-family: inherit
+    }
+
+    .step-btn:hover {
+      background: var(--g7);
+      color: var(--g2)
+    }
+
+    .step-val {
+      padding: 0 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      min-width: 56px;
+      text-align: center;
+      border-left: 1.5px solid var(--border);
+      border-right: 1.5px solid var(--border);
+      color: var(--text)
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--g3), var(--g4));
+      color: #fff;
+      border: none;
+      border-radius: var(--r-sm);
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .2s;
+      letter-spacing: .2px;
+      box-shadow: 0 4px 16px rgba(22, 163, 74, .35)
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(22, 163, 74, .45)
+    }
+
+    .btn-primary:active {
+      transform: translateY(0)
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      background: #fff;
+      color: var(--g2);
+      border: 1.5px solid var(--g5);
+      border-radius: var(--r-sm);
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .2s;
+      margin-top: 10px
+    }
+
+    .btn-secondary:hover {
+      background: var(--g7)
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 50px;
+      font-size: .78rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all .15s
+    }
+
+    .btn-sm.g {
+      background: var(--g4);
+      color: #fff
+    }
+
+    .btn-sm.g:hover {
+      background: var(--g3)
+    }
+
+    .btn-sm.a {
+      background: var(--amber);
+      color: #fff
+    }
+
+    .btn-sm.r {
+      background: var(--red);
+      color: #fff
+    }
+
+    .btn-sm.outline {
+      background: #fff;
+      color: var(--g3);
+      border: 1.5px solid var(--g5)
+    }
+
+    .btn-sm.outline:hover {
+      background: var(--g7)
+    }
+
+    /* Result cards */
+    .result-card {
+      background: var(--surface);
+      border-radius: var(--r);
+      padding: 16px;
+      box-shadow: var(--sh1);
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border);
+      transition: all .2s;
+      cursor: default
+    }
+
+    .result-card:hover {
+      border-color: var(--g5);
+      box-shadow: var(--sh2)
+    }
+
+    .rc-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px
+    }
+
+    .rc-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--g7), var(--g6));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--g2);
+      flex-shrink: 0
+    }
+
+    .rc-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .rc-name {
+      font-size: .95rem;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .rc-dist {
+      font-size: .75rem;
+      color: var(--text3);
+      margin-top: 2px
+    }
+
+    .rc-price-col {
+      text-align: right;
+      flex-shrink: 0
+    }
+
+    .rc-price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--g2)
+    }
+
+    .rc-price-unit {
+      font-size: .68rem;
+      color: var(--text3)
+    }
+
+    .rc-total {
+      font-size: .72rem;
+      color: var(--g3);
+      font-weight: 700;
+      margin-top: 1px
+    }
+
+    .rc-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px
+    }
+
+    .rc-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 3px 10px;
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--text2)
+    }
+
+    .rc-actions {
+      display: flex;
+      gap: 8px
+    }
+
+    /* Booking cards */
+    .booking-card {
+      background: var(--surface);
+      border-radius: var(--r);
+      padding: 16px;
+      box-shadow: var(--sh1);
+      margin-bottom: 12px;
+      border: 1.5px solid var(--border)
+    }
+
+    .bc-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px
+    }
+
+    .bc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--g2);
+      flex-shrink: 0
+    }
+
+    .bc-icon.eq {
+      background: var(--g7)
+    }
+
+    .bc-icon.lb {
+      background: var(--amber-l);
+      color: var(--amber-d)
+    }
+
+    .bc-info {
+      flex: 1;
+      min-width: 0
+    }
+
+    .bc-title {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text)
+    }
+
+    .bc-meta {
+      font-size: .75rem;
+      color: var(--text3);
+      margin-top: 3px;
+      line-height: 1.5
+    }
+
+    .bc-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px
+    }
+
+    /* Star rating */
+    .star-row {
+      display: flex;
+      gap: 5px
+    }
+
+    .star {
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--border2);
+      transition: color .12s;
+      font-family: inherit
+    }
+
+    .star.on {
+      color: #f59e0b
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: calc(var(--nav-h)+16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-size: .82rem;
+      font-weight: 500;
+      z-index: 600;
+      opacity: 0;
+      transition: all .3s;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: var(--sh3)
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0)
+    }
+
+    @media(min-width:768px) {
+      #toast {
+        bottom: 20px
+      }
+    }
+
+    /* Misc */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text3)
+    }
+
+    .empty-state .es-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      opacity: .6
+    }
+
+    .empty-state h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text2);
+      margin-bottom: 6px
+    }
+
+    .empty-state p {
+      font-size: .82rem;
+      line-height: 1.5
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0
+    }
+
+    .muted {
+      color: var(--text3)
+    }
+
+    .muted-sm {
+      font-size: .78rem;
+      color: var(--text3)
+    }
+
+    /* Offline */
+    #offline-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 8px;
+      font-weight: 700;
+      z-index: 999;
+      display: none;
+      font-size: .82rem
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border2);
+      border-radius: 2px
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════ LANGUAGE SELECTION ══════════ -->
+  <div id="pg-lang" class="page on">
+    <div class="splash-top">
+      <div class="splash-badge">India's #1 Farm Platform</div>
+      <div class="splash-logo">
+        <svg viewBox="0 0 48 48" width="72" height="72" fill="none">
+          <circle cx="24" cy="24" r="22" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.25)"
+            stroke-width="1.5" />
+          <path d="M24 10C20 16 18 20 18 24c0 5 3 8 6 8s6-3 6-8c0-4-2-8-6-14z" fill="#bbf7d0" opacity=".9" />
+          <path d="M24 10C28 16 30 20 30 24" stroke="#86efac" stroke-width="2" stroke-linecap="round" />
+          <circle cx="24" cy="32" r="3" fill="#4ade80" />
+          <path d="M14 28c3-2 7-2 10 2" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M34 28c-3-2-7-2-10 2" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h1 class="splash-h1">KisanSaathi+</h1>
+      <p class="splash-sub">Equipment &amp; Labour — Right at Your Fingertips</p>
+    </div>
+    <div class="lang-sheet">
+      <p class="lang-prompt">अपनी भाषा चुनें / Choose your language</p>
+      <div class="lang-grid">
+        <button class="lc sel" data-lang="hi" data-bcp="hi-IN" data-cont="जारी रखें →"><span
+            class="lc-badge">HI</span><span class="lc-name">हिंदी</span><span class="lc-en">Hindi</span></button>
+        <button class="lc" data-lang="mr" data-bcp="mr-IN" data-cont="पुढे जा →"><span class="lc-badge">MR</span><span
+            class="lc-name">मराठी</span><span class="lc-en">Marathi</span></button>
+        <button class="lc" data-lang="bn" data-bcp="bn-IN" data-cont="এগিয়ে যান →"><span
+            class="lc-badge">BN</span><span class="lc-name">বাংলা</span><span class="lc-en">Bengali</span></button>
+        <button class="lc" data-lang="ta" data-bcp="ta-IN" data-cont="தொடர் →"><span class="lc-badge">TA</span><span
+            class="lc-name">தமிழ்</span><span class="lc-en">Tamil</span></button>
+        <button class="lc" data-lang="te" data-bcp="te-IN" data-cont="కొనసాగించు →"><span
+            class="lc-badge">TE</span><span class="lc-name">తెలుగు</span><span class="lc-en">Telugu</span></button>
+        <button class="lc" data-lang="kn" data-bcp="kn-IN" data-cont="ಮುಂದುವರಿಸಿ →"><span
+            class="lc-badge">KN</span><span class="lc-name">ಕನ್ನಡ</span><span class="lc-en">Kannada</span></button>
+        <button class="lc" data-lang="ml" data-bcp="ml-IN" data-cont="തുടരുക →"><span class="lc-badge">ML</span><span
+            class="lc-name">മലയാളം</span><span class="lc-en">Malayalam</span></button>
+        <button class="lc" data-lang="gu" data-bcp="gu-IN" data-cont="આગળ વધો →"><span class="lc-badge">GU</span><span
+            class="lc-name">ગુજરાતી</span><span class="lc-en">Gujarati</span></button>
+        <button class="lc" data-lang="pa" data-bcp="pa-IN" data-cont="ਅੱਗੇ ਜਾਓ →"><span class="lc-badge">PA</span><span
+            class="lc-name">ਪੰਜਾਬੀ</span><span class="lc-en">Punjabi</span></button>
+        <button class="lc" data-lang="or" data-bcp="or-IN" data-cont="ଆଗକୁ ଯାଆ →"><span class="lc-badge">OR</span><span
+            class="lc-name">ଓଡ଼ିଆ</span><span class="lc-en">Odia</span></button>
+        <button class="lc" data-lang="as" data-bcp="as-IN" data-cont="আগবাঢ়ক →"><span class="lc-badge">AS</span><span
+            class="lc-name">অসমীয়া</span><span class="lc-en">Assamese</span></button>
+        <button class="lc" data-lang="ur" data-bcp="ur-PK" data-cont="جاری رکھیں ←"><span
+            class="lc-badge">UR</span><span class="lc-name">اردو</span><span class="lc-en">Urdu</span></button>
+        <button class="lc" data-lang="en" data-bcp="en-IN" data-cont="Continue →"><span class="lc-badge">EN</span><span
+            class="lc-name">English</span><span class="lc-en">English</span></button>
+      </div>
+      <div class="cta-wrap">
+        <button class="cta-btn" id="btn-cont">जारी रखें →</button>
+        <p class="lang-note">You can change language anytime · बाद में भाषा बदल सकते हैं</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MAIN APP ══════════ -->
+  <div id="pg-app" class="page">
+    <div id="offline-bar"> No internet connection</div>
+
+    <!-- TOPBAR -->
+    <header id="topbar">
+      <div class="top-logo">
+        <div class="top-logo-icon"><svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+            <path d="M12 2C9 7 8 10 8 12c0 2.5 1.5 4 4 4s4-1.5 4-4c0-2-1-5-4-10z" fill="#bbf7d0" />
+            <path d="M12 2C15 7 16 10 16 12" stroke="#86efac" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="12" cy="16" r="1.5" fill="#4ade80" />
+          </svg></div>
+        KisanSaathi+
+      </div>
+      <div class="top-actions">
+        <button class="top-pill lang-pill" id="lang-chip" onclick="goLang()"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="13"
+            height="13">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+          </svg> HI</button>
+        <button class="top-pill role-pill" id="role-chip" onclick="toggleRole()"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" width="13"
+            height="13">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg> Farmer</button>
+      </div>
+    </header>
+
+    <div id="main-content">
+      <!-- DESKTOP SIDEBAR -->
+      <nav id="side-nav">
+        <span class="nav-section-label" data-i18n="sec_main">Main</span>
+        <button class="sni-item active" data-screen="sc-home" onclick="goScreen('sc-home',this)">
+          <span class="sni-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </span>
+          <span data-i18n="nav_home">Home</span>
+        </button>
+        <button class="sni-item" data-screen="sc-equipment" onclick="goScreen('sc-equipment',this)">
+          <span class="sni-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7" cy="17" r="3" />
+              <circle cx="18" cy="18" r="2" />
+              <path d="M10 17V11l-3-6H4l-1 6h7" />
+              <path d="M10 11h7l2 7h-4" />
+              <path d="M14 11V7" />
+            </svg>
+          </span>
+          <span data-i18n="nav_equip">Book Equipment</span>
+        </button>
+        <button class="sni-item" data-screen="sc-labour" onclick="goScreen('sc-labour',this)">
+          <span class="sni-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          <span data-i18n="nav_labour">Find Labour</span>
+        </button>
+        <button class="sni-item" data-screen="sc-results" onclick="goScreen('sc-results',this)">
+          <span class="sni-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+          <span data-i18n="nav_results">Results</span>
+        </button>
+        <div class="side-sep"></div>
+        <span class="nav-section-label" data-i18n="sec_account">Account</span>
+        <button class="sni-item" data-screen="sc-mybookings" onclick="goScreen('sc-mybookings',this)">
+          <span class="sni-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+              <line x1="9" y1="12" x2="15" y2="12" />
+              <line x1="9" y1="16" x2="13" y2="16" />
+            </svg>
+          </span>
+          <span data-i18n="nav_bookings">My Bookings</span>
+        </button>
+        <button class="sni-item" data-screen="sc-owner" onclick="goScreen('sc-owner',this);loadOwnerRequests()">
+          <span class="sni-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+          </span>
+          <span data-i18n="nav_owner">Owner Panel</span>
+        </button>
+        <div class="side-sep"></div>
+        <button class="sni-item" onclick="goLang()">
+          <span class="sni-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+          </span>
+          <span data-i18n="nav_lang">Language</span>
+        </button>
+      </nav>
+
+      <!-- SCREENS -->
+      <div id="screens-wrap">
+
+        <!-- ── HOME ── -->
+        <div id="sc-home" class="screen on">
+          <div class="home-hero">
+            <div class="hero-content">
+              <div class="hero-greeting" data-i18n="hero_greeting">Good day, Farmer</div>
+              <div class="hero-name" data-i18n="greeting">नमस्ते</div>
+              <div class="hero-sub" data-i18n="greeting_sub">आज आपको क्या चाहिए?</div>
+              <div class="hero-weather">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span id="gps-label">Detecting location…</span>
+              </div>
+            </div>
+            <!-- Hero voice action button -->
+            <div class="hero-voice-cta" id="hero-voice-btn" onclick="toggleVoiceRecording()" role="button"
+              aria-label="Tap to speak your request">
+              <div class="hvc-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </div>
+              <div class="hvc-text">
+                <div class="hvc-title" data-i18n="voice_banner_title">Voice से बोलें</div>
+                <div class="hvc-sub" data-i18n="voice_tap_prompt">Tap to speak your request</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-body">
+            <!-- Direct In-Place Voice & Text Search Bar -->
+            <form class="voice-search-bar" id="home-search-form" onsubmit="handleDirectSearch(event)"
+              autocomplete="off">
+              <span class="vsb-search-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <input type="text" id="home-search-input" class="vsb-input"
+                placeholder="Type or speak: 'Kal tractor chahiye 2 bigha'…" data-i18n-ph="voice_placeholder"
+                autocomplete="off" />
+              <button type="button" class="vsb-mic" id="home-mic-btn" onclick="toggleVoiceRecording()"
+                aria-label="Tap to speak" title="Tap to speak">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </button>
+              <button type="submit" class="vsb-send-btn" id="home-send-btn" aria-label="Submit search" title="Search">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Quick 1-tap search suggestions -->
+            <div class="vsb-quick-chips">
+              <span class="vqc-label">Try:</span>
+              <button type="button" class="vqc-btn" onclick="applySearchQuery('Kal tractor chahiye 2 bigha')">"Kal
+                tractor chahiye 2 bigha"</button>
+              <button type="button" class="vqc-btn" onclick="applySearchQuery('4 log harvesting ke liye kal')">"4 log
+                harvesting ke liye"</button>
+              <button type="button" class="vqc-btn" onclick="applySearchQuery('Rotavator 3 acre')">"Rotavator 3
+                acre"</button>
+            </div>
+
+            <!-- Quick Actions in single horizontal line -->
+            <div class="sec-header">
+              <span class="sec-title" data-i18n="what_need">What do you need?</span>
+            </div>
+            <div class="qa-row">
+              <button class="qa-card qa-equip" onclick="goScreen('sc-equipment')" aria-label="Book Equipment">
+                <div class="qa-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="17" r="3" />
+                    <circle cx="18" cy="18" r="2" />
+                    <path d="M10 17V11l-3-6H4l-1 6h7" />
+                    <path d="M10 11h7l2 7h-4" />
+                    <path d="M14 11V7" />
+                  </svg>
+                </div>
+                <div class="qa-title" data-i18n="qa_equip_title">Book Equipment</div>
+                <div class="qa-sub" data-i18n="qa_equip_sub">Tractor, Rotavator, Sprayer</div>
+                <div class="qa-watermark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5">
+                    <circle cx="7" cy="17" r="3" />
+                    <circle cx="18" cy="18" r="2" />
+                    <path d="M10 17V11l-3-6H4l-1 6h7" />
+                    <path d="M10 11h7l2 7h-4" />
+                    <path d="M14 11V7" />
+                  </svg></div>
+              </button>
+              <button class="qa-card qa-labour" onclick="goScreen('sc-labour')" aria-label="Find Labour">
+                <div class="qa-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <div class="qa-title" data-i18n="qa_labour_title">Find Labour</div>
+                <div class="qa-sub" data-i18n="qa_labour_sub">Harvest, Sowing, Spraying</div>
+                <div class="qa-watermark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg></div>
+              </button>
+              <button class="qa-card qa-bookings" onclick="goScreen('sc-mybookings')" aria-label="My Bookings">
+                <div class="qa-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    <line x1="9" y1="12" x2="15" y2="12" />
+                    <line x1="9" y1="16" x2="13" y2="16" />
+                  </svg>
+                </div>
+                <div class="qa-title" data-i18n="qa_bookings_title">My Bookings</div>
+                <div class="qa-sub" data-i18n="qa_bookings_sub">Track your requests</div>
+                <div class="qa-watermark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    <line x1="9" y1="12" x2="15" y2="12" />
+                    <line x1="9" y1="16" x2="13" y2="16" />
+                  </svg></div>
+              </button>
+              <button class="qa-card qa-owner" onclick="goScreen('sc-owner');loadOwnerRequests()"
+                aria-label="Owner Panel">
+                <div class="qa-icon-wrap">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                </div>
+                <div class="qa-title" data-i18n="qa_owner_title">Owner Panel</div>
+                <div class="qa-sub" data-i18n="qa_owner_sub">See incoming requests</div>
+                <div class="qa-watermark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5">
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg></div>
+              </button>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="sec-header">
+              <span class="sec-title" data-i18n="recent_activity">Recent Activity</span>
+            </div>
+            <div class="activity-card" id="activity-feed">
+              <div class="empty-state" style="padding:32px 20px">
+                <div class="es-icon">
+                  <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                    <path
+                      d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                  </svg>
+                </div>
+                <h3 data-i18n="no_activity_title">No activity yet</h3>
+                <p data-i18n="no_activity">Book your first equipment or find labour above</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── BOOK EQUIPMENT ── -->
+        <div id="sc-equipment" class="screen">
+          <div class="pg-wrap">
+            <div class="pg-hdr">
+              <div class="pg-hdr-inner">
+                <div class="pg-hdr-icon" style="background:var(--g7);color:var(--g2)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="7" cy="17" r="3" />
+                    <circle cx="18" cy="18" r="2" />
+                    <path d="M10 17V11l-3-6H4l-1 6h7" />
+                    <path d="M10 11h7l2 7h-4" />
+                    <path d="M14 11V7" />
+                  </svg>
+                </div>
+                <h2 data-i18n="nav_equip">Book Equipment</h2>
+              </div>
+              <p data-i18n="equip_sub">उपकरण और समय चुनें / Select equipment &amp; schedule</p>
+            </div>
+
+            <div class="voice-banner" onclick="voiceFillPageForm()" role="button" aria-label="Fill form by voice">
+              <div class="vb-dot">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </div>
+              <div class="vb-t">
+                <div class="vb-title" data-i18n="voice_fill_form">Fill form by voice</div>
+                <div class="vb-sub" data-i18n="voice_fill_sub">Speak and auto-fill • बोलें और form भरें</div>
+              </div>
+              <span class="vb-arr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg></span>
+            </div>
+
+            <div class="card">
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_equip_type">Equipment Type *</div>
+                <div class="chip-group" id="eq-chips">
+                  <button class="chip" data-val="tractor" onclick="toggleChip(this,'eq-chips')">Tractor</button>
+                  <button class="chip" data-val="rotavator" onclick="toggleChip(this,'eq-chips')">Rotavator</button>
+                  <button class="chip" data-val="sprayer" onclick="toggleChip(this,'eq-chips')">Sprayer</button>
+                  <button class="chip" data-val="thresher" onclick="toggleChip(this,'eq-chips')">Thresher</button>
+                </div>
+              </div>
+
+              <div class="form-row col2">
+                <div class="form-section">
+                  <div class="form-label" data-i18n="lbl_date">Date *</div>
+                  <input type="date" class="finput" id="eq-date" />
+                </div>
+                <div class="form-section">
+                  <div class="form-label" data-i18n="lbl_time">Time Slot</div>
+                  <select class="fselect" id="eq-time">
+                    <option value="morning">Morning (5–10 AM)</option>
+                    <option value="afternoon">Afternoon (10–4 PM)</option>
+                    <option value="evening">Evening (4–7 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row col2">
+                <div class="form-section">
+                  <div class="form-label" data-i18n="lbl_area">Area / क्षेत्रफल</div>
+                  <div class="input-wrap">
+                    <input type="number" class="finput has-mic" id="eq-area" placeholder="e.g. 2" min="0.5"
+                      step="0.5" />
+                    <button class="mic-btn" onclick="voiceFill(event,'eq-area')" title="Speak area"
+                      aria-label="Speak area">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="23" />
+                        <line x1="8" y1="23" x2="16" y2="23" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="form-section">
+                  <div class="form-label" data-i18n="lbl_unit">Unit</div>
+                  <select class="fselect" id="eq-unit">
+                    <option value="bigha">Bigha</option>
+                    <option value="acre">Acre</option>
+                    <option value="hectare">Hectare</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_duration">Duration <span class="muted">(days)</span></div>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div class="stepper">
+                    <button class="step-btn" onclick="stepVal('eq-dur',-1)">−</button>
+                    <span class="step-val" id="eq-dur">1</span>
+                    <button class="step-btn" onclick="stepVal('eq-dur',1)">+</button>
+                  </div>
+                  <span class="muted-sm" data-i18n="days">day(s)</span>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_location">Location</div>
+                <div class="input-wrap">
+                  <input type="text" class="finput has-mic" id="eq-loc" placeholder="Village / गाँव का नाम" />
+                  <button class="mic-btn" onclick="voiceFill(event,'eq-loc')" title="Speak location"
+                    aria-label="Speak location">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" y1="19" x2="12" y2="23" />
+                      <line x1="8" y1="23" x2="16" y2="23" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button class="btn-primary" onclick="submitEquipmentReq()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <span data-i18n="btn_search_owners">Search Owners Nearby</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── FIND LABOUR ── -->
+        <div id="sc-labour" class="screen">
+          <div class="pg-wrap">
+            <div class="pg-hdr">
+              <div class="pg-hdr-inner">
+                <div class="pg-hdr-icon" style="background:var(--amber-l);color:var(--amber-d)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <h2 data-i18n="nav_labour">Find Labour</h2>
+              </div>
+              <p data-i18n="labour_sub">मजदूर खोजें / Find farm workers nearby</p>
+            </div>
+
+            <div class="voice-banner" onclick="voiceFillPageForm()" role="button" aria-label="Fill form by voice">
+              <div class="vb-dot">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <line x1="12" y1="19" x2="12" y2="23" />
+                  <line x1="8" y1="23" x2="16" y2="23" />
+                </svg>
+              </div>
+              <div class="vb-t">
+                <div class="vb-title" data-i18n="voice_fill_form">Fill form by voice</div>
+                <div class="vb-sub">"Kal 4 log chahiye dhan katai ke liye"</div>
+              </div>
+              <span class="vb-arr"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg></span>
+            </div>
+
+            <div class="card">
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_task">Task Type *</div>
+                <div class="chip-group" id="task-chips">
+                  <button class="chip amber" data-val="harvesting"
+                    onclick="toggleChip(this,'task-chips')">Harvesting</button>
+                  <button class="chip amber" data-val="sowing" onclick="toggleChip(this,'task-chips')">Sowing</button>
+                  <button class="chip amber" data-val="spraying"
+                    onclick="toggleChip(this,'task-chips')">Spraying</button>
+                  <button class="chip amber" data-val="irrigation"
+                    onclick="toggleChip(this,'task-chips')">Irrigation</button>
+                  <button class="chip amber" data-val="threshing"
+                    onclick="toggleChip(this,'task-chips')">Threshing</button>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_crop">Crop / फसल</div>
+                <div class="chip-group" id="crop-chips">
+                  <button class="chip" data-val="paddy" onclick="toggleChip(this,'crop-chips')">Paddy</button>
+                  <button class="chip" data-val="wheat" onclick="toggleChip(this,'crop-chips')">Wheat</button>
+                  <button class="chip" data-val="sugarcane" onclick="toggleChip(this,'crop-chips')">Sugarcane</button>
+                  <button class="chip" data-val="maize" onclick="toggleChip(this,'crop-chips')">Maize</button>
+                  <button class="chip" data-val="other" onclick="toggleChip(this,'crop-chips')">Other</button>
+                </div>
+              </div>
+
+              <div class="form-row col2">
+                <div class="form-section">
+                  <div class="form-label" data-i18n="lbl_workers">Workers *</div>
+                  <div class="stepper">
+                    <button class="step-btn" onclick="stepVal('lb-count',-1,1)">−</button>
+                    <span class="step-val" id="lb-count">2</span>
+                    <button class="step-btn" onclick="stepVal('lb-count',1)">+</button>
+                  </div>
+                </div>
+                <div class="form-section">
+                  <div class="form-label" data-i18n="lbl_date">Date *</div>
+                  <input type="date" class="finput" id="lb-date" />
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_duration">Days needed</div>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepVal('lb-dur',-1)">−</button>
+                  <span class="step-val" id="lb-dur">1</span>
+                  <button class="step-btn" onclick="stepVal('lb-dur',1)">+</button>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_budget">Budget per worker/day (₹)</div>
+                <div class="chip-group" style="margin-bottom:10px">
+                  <button class="chip" onclick="document.getElementById('lb-budget').value=350">₹350</button>
+                  <button class="chip" onclick="document.getElementById('lb-budget').value=400">₹400</button>
+                  <button class="chip" onclick="document.getElementById('lb-budget').value=450">₹450</button>
+                  <button class="chip" onclick="document.getElementById('lb-budget').value=500">₹500</button>
+                </div>
+                <input type="number" class="finput" id="lb-budget" placeholder="₹ per person per day" />
+              </div>
+
+              <button class="btn-primary" onclick="submitLabourReq()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <span data-i18n="btn_search_workers">Search Workers Nearby</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── RESULTS ── -->
+        <div id="sc-results" class="screen">
+          <div class="pg-wrap">
+            <div class="pg-hdr">
+              <div class="pg-hdr-inner">
+                <div class="pg-hdr-icon" style="background:var(--blue-l);color:var(--blue)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </div>
+                <h2 id="results-title">Search Results</h2>
+              </div>
+              <p id="results-sub" data-i18n="results_sub">Showing matches near you</p>
+            </div>
+            <div id="results-list">
+              <div class="empty-state">
+                <div class="es-icon">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </div>
+                <h3>No results yet</h3>
+                <p data-i18n="results_empty">Search for equipment or labour to see results here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MY BOOKINGS ── -->
+        <div id="sc-mybookings" class="screen">
+          <div class="pg-wrap">
+            <div class="pg-hdr">
+              <div class="pg-hdr-inner">
+                <div class="pg-hdr-icon" style="background:var(--blue-l);color:var(--blue)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                    <line x1="9" y1="12" x2="15" y2="12" />
+                    <line x1="9" y1="16" x2="13" y2="16" />
+                  </svg>
+                </div>
+                <h2 data-i18n="nav_bookings">My Bookings</h2>
+              </div>
+              <p data-i18n="bookings_sub">Your bookings &amp; requests</p>
+            </div>
+
+            <div style="display:flex;gap:7px;margin-bottom:16px;overflow-x:auto;padding-bottom:4px">
+              <button class="btn-sm g" id="f-all" onclick="filterBookings('all')" data-i18n="f_all">All</button>
+              <button class="btn-sm outline" id="f-open" onclick="filterBookings('open')"
+                data-i18n="f_open">Open</button>
+              <button class="btn-sm outline" id="f-conf" onclick="filterBookings('confirmed')"
+                data-i18n="f_confirmed">Confirmed</button>
+              <button class="btn-sm outline" id="f-done" onclick="filterBookings('completed')"
+                data-i18n="f_completed">Completed</button>
+            </div>
+
+            <div id="bookings-list">
+              <div class="empty-state">
+                <div class="es-icon">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                    <path
+                      d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                  </svg>
+                </div>
+                <h3 data-i18n="no_bookings_title">No bookings yet</h3>
+                <p data-i18n="no_bookings">Book equipment or labour to get started!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── MARK COMPLETE ── -->
+        <div id="sc-complete" class="screen">
+          <div class="pg-wrap">
+            <div class="pg-hdr">
+              <div class="pg-hdr-inner">
+                <div class="pg-hdr-icon" style="background:var(--g7);color:var(--g2)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                </div>
+                <h2 data-i18n="mark_complete">Mark Complete</h2>
+              </div>
+              <p data-i18n="mark_complete_sub">Record payment and rate the service</p>
+            </div>
+            <div class="card">
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_amount_paid">Amount Paid (₹)</div>
+                <div class="chip-group" style="margin-bottom:10px">
+                  <button class="chip" onclick="document.getElementById('pay-inp').value=500">₹500</button>
+                  <button class="chip" onclick="document.getElementById('pay-inp').value=1000">₹1,000</button>
+                  <button class="chip" onclick="document.getElementById('pay-inp').value=2400">₹2,400</button>
+                  <button class="chip" onclick="document.getElementById('pay-inp').value=5000">₹5,000</button>
+                </div>
+                <input type="number" class="finput" id="pay-inp" placeholder="₹ Total amount paid" />
+              </div>
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_rating">Rate the Service</div>
+                <div class="star-row" id="star-row">
+                  <button class="star" onclick="setRating(1)" aria-label="1 star"><svg viewBox="0 0 24 24" width="22"
+                      height="22" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg></button>
+                  <button class="star" onclick="setRating(2)" aria-label="2 stars"><svg viewBox="0 0 24 24" width="22"
+                      height="22" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg></button>
+                  <button class="star" onclick="setRating(3)" aria-label="3 stars"><svg viewBox="0 0 24 24" width="22"
+                      height="22" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg></button>
+                  <button class="star" onclick="setRating(4)" aria-label="4 stars"><svg viewBox="0 0 24 24" width="22"
+                      height="22" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg></button>
+                  <button class="star" onclick="setRating(5)" aria-label="5 stars"><svg viewBox="0 0 24 24" width="22"
+                      height="22" fill="currentColor">
+                      <polygon
+                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg></button>
+                </div>
+              </div>
+              <button class="btn-primary" onclick="submitComplete()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                <span data-i18n="btn_submit_complete">Submit &amp; Complete Booking</span>
+              </button>
+              <button class="btn-secondary" onclick="goScreen('sc-mybookings')">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+                <span data-i18n="btn_back_bookings">Back to Bookings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── OWNER PANEL ── -->
+        <div id="sc-owner" class="screen">
+          <div class="pg-wrap">
+            <div class="pg-hdr">
+              <div class="pg-hdr-inner">
+                <div class="pg-hdr-icon" style="background:var(--purple-l);color:var(--purple)">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+                  </svg>
+                </div>
+                <h2 data-i18n="nav_owner">Owner Panel</h2>
+              </div>
+              <p data-i18n="owner_sub">Incoming farmer requests near you</p>
+            </div>
+            <div id="owner-req-list">
+              <div class="empty-state">
+                <div class="es-icon">
+                  <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                    <path
+                      d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                  </svg>
+                </div>
+                <h3>No requests</h3>
+                <p data-i18n="no_requests">No open requests nearby right now.</p>
+              </div>
+            </div>
+            <div id="owner-offer-form" class="card" style="display:none">
+              <div class="card-title" style="display:flex;align-items:center;gap:8px">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                <span data-i18n="submit_offer">Submit Your Offer</span>
+              </div>
+              <div class="form-row col2">
+                <div class="form-section">
+                  <div class="form-label" data-i18n="lbl_arrival">Arrival Time</div>
+                  <div class="chip-group" style="margin-bottom:8px">
+                    <button class="chip" onclick="document.getElementById('o-time').value='5:00 AM'">5 AM</button>
+                    <button class="chip" onclick="document.getElementById('o-time').value='6:00 AM'">6 AM</button>
+                    <button class="chip" onclick="document.getElementById('o-time').value='7:00 AM'">7 AM</button>
+                  </div>
+                  <input type="time" class="finput" id="o-time" value="07:00" />
+                </div>
+                <div class="form-section">
+                  <div class="form-label" data-i18n="lbl_your_rate">Your Rate (₹)</div>
+                  <div class="chip-group" style="margin-bottom:8px">
+                    <button class="chip" onclick="document.getElementById('o-rate').value=1000">₹1000</button>
+                    <button class="chip" onclick="document.getElementById('o-rate').value=1200">₹1200</button>
+                    <button class="chip" onclick="document.getElementById('o-rate').value=1500">₹1500</button>
+                  </div>
+                  <div class="input-wrap">
+                    <input type="number" class="finput has-mic" id="o-rate" placeholder="₹ per bigha" />
+                    <button class="mic-btn" onclick="voiceFill(event,'o-rate')" title="Speak rate"
+                      aria-label="Speak rate">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" y1="19" x2="12" y2="23" />
+                        <line x1="8" y1="23" x2="16" y2="23" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="form-label" data-i18n="lbl_unit">Unit</div>
+                <select class="fselect" id="o-unit">
+                  <option value="bigha">per Bigha</option>
+                  <option value="day">per Day</option>
+                  <option value="acre">per Acre</option>
+                </select>
+              </div>
+              <button class="btn-primary" onclick="submitOwnerOffer()">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+                <span data-i18n="btn_send_offer">Send Offer to Farmer</span>
+              </button>
+              <button class="btn-secondary" onclick="document.getElementById('owner-offer-form').style.display='none'">
+                <span data-i18n="btn_cancel">Cancel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /screens-wrap -->
+
+      <!-- ── RIGHT SIDEBAR: HOW TO USE / WORKFLOW GUIDE ── -->
+      <aside id="guide-sidebar">
+        <div class="guide-hdr">
+          <div class="guide-hdr-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div>
+            <div class="guide-title" data-i18n="guide_title">How KisanSaathi Works</div>
+            <div class="guide-subtitle" data-i18n="guide_subtitle">Flow of the application</div>
+          </div>
+        </div>
+
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div class="gs-num" style="background:var(--g7);color:var(--g2)">1</div>
+            <div class="gs-body">
+              <div class="gs-title" data-i18n="gs1_title">Speak or Choose Service</div>
+              <div class="gs-desc" data-i18n="gs1_desc">Tap the green microphone in the banner to speak in your language
+                (e.g., 'Kal tractor chahiye 2 bigha'), or pick from the 4 quick action cards.</div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="gs-num" style="background:var(--blue-l);color:var(--blue)">2</div>
+            <div class="gs-body">
+              <div class="gs-title" data-i18n="gs2_title">Instant Local Matching</div>
+              <div class="gs-desc" data-i18n="gs2_desc">The system checks your GPS location and matches verified tractor
+                owners or farm workers nearby without middleman charges.</div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="gs-num" style="background:var(--amber-l);color:var(--amber-d)">3</div>
+            <div class="gs-body">
+              <div class="gs-title" data-i18n="gs3_title">Direct Transparent Offers</div>
+              <div class="gs-desc" data-i18n="gs3_desc">Owners send arrival times and rates (₹ per bigha, acre, or day).
+                Compare offers and choose what suits you best.</div>
+            </div>
+          </div>
+
+          <div class="guide-step">
+            <div class="gs-num" style="background:var(--purple-l);color:var(--purple)">4</div>
+            <div class="gs-body">
+              <div class="gs-title" data-i18n="gs4_title">Confirm, Track &amp; Rate</div>
+              <div class="gs-desc" data-i18n="gs4_desc">Confirm with one tap to get direct phone contact. Track in 'My
+                Bookings', mark complete after service, and leave a rating.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voice Assistant Tips Box -->
+        <div class="guide-box">
+          <div class="gb-title">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="23" />
+              <line x1="8" y1="23" x2="16" y2="23" />
+            </svg>
+            <span data-i18n="guide_voice_tips">Voice Commands to Try</span>
+          </div>
+          <div class="guide-chips">
+            <button class="g-chip"
+              onclick="applySearchQuery(getStr(APP.lang,'guide_query1')||'Kal tractor chahiye 2 bigha')"><span
+                data-i18n="guide_chip1">"Kal tractor chahiye 2 bigha"</span></button>
+            <button class="g-chip"
+              onclick="applySearchQuery(getStr(APP.lang,'guide_query2')||'4 log harvesting ke liye kal')"><span
+                data-i18n="guide_chip2">"4 log harvesting ke liye kal"</span></button>
+            <button class="g-chip" onclick="applySearchQuery(getStr(APP.lang,'guide_query3')||'Rotavator 3 acre')"><span
+                data-i18n="guide_chip3">"Rotavator rate nearby"</span></button>
+          </div>
+        </div>
+
+        <!-- Features Pills -->
+        <div class="guide-features">
+          <div class="gf-item">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            <span data-i18n="guide_badge_langs">13 Indian Languages</span>
+          </div>
+          <div class="gf-item">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            <span data-i18n="guide_badge_free">100% Direct &amp; Free</span>
+          </div>
+        </div>
+      </aside>
+    </div><!-- /main-content -->
+
+    <!-- BOTTOM NAV -->
+    <nav id="bottom-nav">
+      <button class="nav-tab active" id="tab-home" onclick="goScreen('sc-home');setTab('tab-home')">
+        <span class="nt-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <polyline points="9 22 9 12 15 12 15 22" />
+          </svg>
+        </span>
+        <span data-i18n="nav_home">Home</span>
+        <span class="nt-dot"></span>
+      </button>
+      <button class="nav-tab" id="tab-equip" onclick="goScreen('sc-equipment');setTab('tab-equip')">
+        <span class="nt-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="7" cy="17" r="3" />
+            <circle cx="18" cy="18" r="2" />
+            <path d="M10 17V11l-3-6H4l-1 6h7" />
+            <path d="M10 11h7l2 7h-4" />
+            <path d="M14 11V7" />
+          </svg>
+        </span>
+        <span data-i18n="nav_equip_short">Equip</span>
+        <span class="nt-dot"></span>
+      </button>
+      <button class="nav-tab" id="tab-labour" onclick="goScreen('sc-labour');setTab('tab-labour')">
+        <span class="nt-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </span>
+        <span data-i18n="nav_labour_short">Labour</span>
+        <span class="nt-dot"></span>
+      </button>
+      <button class="nav-tab" id="tab-bookings"
+        onclick="goScreen('sc-mybookings');loadMyBookings();setTab('tab-bookings')">
+        <span class="nt-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+            <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+            <line x1="9" y1="12" x2="15" y2="12" />
+            <line x1="9" y1="16" x2="13" y2="16" />
+          </svg>
+        </span>
+        <span data-i18n="nav_bookings_short">Bookings</span>
+        <span class="nt-dot"></span>
+      </button>
+      <button class="nav-tab" id="tab-owner" onclick="goScreen('sc-owner');loadOwnerRequests();setTab('tab-owner')">
+        <span class="nt-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+        </span>
+        <span data-i18n="nav_owner_short">Owner</span>
+        <span class="nt-dot"></span>
+      </button>
+    </nav>
+  </div><!-- /pg-app -->
+
+  <div id="toast"></div>
+
+  <script>
+    'use strict';
+
+    /* ═══════ SVG ICONS ═══════ */
+    function getIcon(name, size = 20, color = 'currentColor') {
+      const icons = {
+        tractor: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="17" r="3"/><circle cx="18" cy="18" r="2"/><path d="M10 17V11l-3-6H4l-1 6h7"/><path d="M10 11h7l2 7h-4"/><path d="M14 11V7"/></svg>`,
+        worker: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        mapPin: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        star: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="#f59e0b" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        calendar: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+        phone: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+        mic: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
+        stop: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" stroke="none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`,
+        inbox: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>`,
+        globe: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        farmer: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+        owner: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+        search: `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`
+      };
+      return icons[name] || '';
+    }
+
+    /* ═══════ I18N ═══════ */
+    const STRINGS = {
+      hi: { sec_main: 'मुख्य मेन्यू', sec_account: 'खाता', guide_title: 'किसान साथी कैसे काम करता है', guide_subtitle: 'उपयोग और कार्यप्रणाली गाइड', gs1_title: '1. बोलें या सेवा चुनें', gs1_desc: 'माइक दबाकर अपनी भाषा में बोलें या नीचे दिए गए विकल्पों में से चुनें।', gs2_title: '2. नजदीकी मालिक व मजदूर', gs2_desc: 'जीपीएस से आपके नजदीकी सत्यापित ट्रैक्टर मालिक और मजदूर तुरंत खोजे जाते हैं।', gs3_title: '3. सीधे ऑफर और दरें', gs3_desc: 'मालिक सीधे प्रति बीघा दर और समय भेजते हैं। कोई बिचौलिया नहीं।', gs4_title: '4. पुष्टि, ट्रैक और रेटिंग', gs4_desc: 'एक टैप में पुष्टि करें, बुकिंग ट्रैक करें और काम पूरा होने पर रेटिंग दें।', guide_voice_tips: 'बोलकर देखें (उदाहरण)', guide_chip1: '"कल ट्रैक्टर चाहिए 2 बीघा"', guide_chip2: '"4 मजदूर कटाई के लिए कल"', guide_chip3: '"रोटावेटर 3 एकड़"', guide_query1: 'Kal tractor chahiye 2 bigha', guide_query2: '4 log harvesting ke liye kal', guide_query3: 'Rotavator 3 acre', guide_badge_langs: '13 भारतीय भाषाएं', guide_badge_free: '100% सीधा और निःशुल्क', voice_tap_prompt: 'माइक दबाकर बोलें', greeting: 'नमस्ते ', greeting_sub: 'आज आपको क्या चाहिए?', hero_greeting: 'नमस्कार, किसान ', nav_home: 'होम', nav_equip: 'उपकरण बुक करें', nav_equip_short: 'उपकरण', nav_labour: 'मजदूर खोजें', nav_labour_short: 'मजदूर', nav_results: 'परिणाम', nav_bookings: 'मेरी बुकिंग', nav_bookings_short: 'बुकिंग', nav_owner: 'ओनर पैनल', nav_owner_short: 'ओनर', nav_lang: 'भाषा', voice_placeholder: '   बोलें या टाइप करें...', voice_banner_title: 'Voice से बोलें', voice_banner_sub: '"Kal subah tractor chahiye, 2 bigha ke liye"', voice_fill_form: 'Voice से form भरें', voice_fill_sub: 'बोलें और form auto-fill हो जाएगा', stat_owners: 'मालिक', stat_workers: 'मजदूर', stat_done: 'काम हुए', what_need: 'आपको क्या चाहिए?', qa_equip_title: 'उपकरण बुक करें', qa_equip_sub: 'ट्रैक्टर, रोटावेटर, स्प्रेयर', qa_labour_title: 'मजदूर खोजें', qa_labour_sub: 'कटाई, बुआई, छिड़काव', qa_bookings_title: 'मेरी बुकिंग', qa_bookings_sub: 'अनुरोध ट्रैक करें', qa_owner_title: 'ओनर पैनल', qa_owner_sub: 'अनुरोध देखें', recent_activity: 'हाल की गतिविधि', no_activity_title: 'कोई गतिविधि नहीं', no_activity: 'ऊपर से उपकरण या मजदूर बुक करें', equip_sub: 'उपकरण बुक करें / उपकरण और समय चुनें', lbl_equip_type: 'उपकरण का प्रकार *', lbl_date: 'तारीख *', lbl_time: 'समय', lbl_area: 'क्षेत्रफल', lbl_unit: 'इकाई', lbl_duration: 'अवधि', lbl_location: 'स्थान', days: 'दिन', btn_search_owners: 'नजदीकी मालिक खोजें', labour_sub: 'मजदूर खोजें / नजदीकी खेत मजदूर', lbl_task: 'काम का प्रकार *', lbl_crop: 'फसल', lbl_workers: 'मजदूर *', lbl_budget: 'बजट प्रति मजदूर/दिन (₹)', btn_search_workers: 'नजदीकी मजदूर खोजें', results_sub: 'आपके नजदीक के परिणाम', results_empty: 'उपकरण या मजदूर खोजें।', bookings_sub: 'आपकी बुकिंग और अनुरोध', f_all: 'सभी', f_open: 'खुले', f_confirmed: 'पुष्टि', f_completed: 'पूर्ण', no_bookings_title: 'कोई बुकिंग नहीं', no_bookings: 'उपकरण या मजदूर बुक करें!', mark_complete: 'पूर्ण करें', mark_complete_sub: 'भुगतान और रेटिंग दर्ज करें', lbl_amount_paid: 'भुगतान राशि (₹)', lbl_rating: 'रेटिंग दें ', btn_submit_complete: 'सबमिट और पूर्ण करें', btn_back_bookings: '← बुकिंग पर वापस', owner_sub: 'नजदीकी किसानों के अनुरोध', no_requests: 'अभी कोई अनुरोध नहीं।', submit_offer: 'ऑफर सबमिट करें', lbl_arrival: 'आगमन समय', lbl_your_rate: 'आपकी दर (₹)', btn_send_offer: 'किसान को ऑफर भेजें', btn_cancel: 'रद्द करें', voice_modal_title: 'Voice सहायक', voice_modal_sub: 'माइक दबाएं या नीचे टाइप करें', voice_tap: ' दबाएं या नीचे टाइप करें', voice_type_placeholder: 'टाइप करें: "कल ट्रैक्टर चाहिए 2 बिघा"', btn_close: 'बंद करें' },
+      en: { sec_main: 'Main', sec_account: 'Account', guide_title: 'How KisanSaathi Works', guide_subtitle: 'Flow of the application', gs1_title: '1. Speak or Choose Service', gs1_desc: 'Tap the green mic in the banner to speak in your language, or pick an option below.', gs2_title: '2. Instant Local Matching', gs2_desc: 'Smart GPS connects you to verified tractor owners and farm workers within your area.', gs3_title: '3. Direct Transparent Offers', gs3_desc: 'Owners send arrival times and rates per bigha or acre. No middlemen or commissions.', gs4_title: '4. Confirm, Track & Rate', gs4_desc: 'Accept with one tap, track in My Bookings, and rate after work is completed.', guide_voice_tips: 'Voice Commands to Try', guide_chip1: '"Need tractor tomorrow 2 bigha"', guide_chip2: '"4 workers for harvesting tomorrow"', guide_chip3: '"Rotavator nearby"', guide_query1: 'Need tractor tomorrow 2 bigha', guide_query2: '4 workers for harvesting tomorrow', guide_query3: 'Rotavator nearby', guide_badge_langs: '13 Indian Languages', guide_badge_free: '100% Direct & Free', voice_tap_prompt: 'Tap to speak your request', greeting: 'Hello ', greeting_sub: 'What do you need today?', hero_greeting: 'Good day, Farmer ', nav_home: 'Home', nav_equip: 'Book Equipment', nav_equip_short: 'Equipment', nav_labour: 'Find Labour', nav_labour_short: 'Labour', nav_results: 'Results', nav_bookings: 'My Bookings', nav_bookings_short: 'Bookings', nav_owner: 'Owner Panel', nav_owner_short: 'Owner', nav_lang: 'Language', voice_placeholder: '   Search or speak your request…', voice_banner_title: 'Fill form by voice', voice_banner_sub: '"Need a tractor tomorrow, 2 bigha"', voice_fill_form: 'Fill form by voice', voice_fill_sub: 'Speak and auto-fill • बोलें और form भरें', stat_owners: 'Owners', stat_workers: 'Workers', stat_done: 'Done', what_need: 'What do you need?', qa_equip_title: 'Book Equipment', qa_equip_sub: 'Tractor, Rotavator, Sprayer', qa_labour_title: 'Find Labour', qa_labour_sub: 'Harvest, Sowing, Spraying', qa_bookings_title: 'My Bookings', qa_bookings_sub: 'Track your requests', qa_owner_title: 'Owner Panel', qa_owner_sub: 'See incoming requests', recent_activity: 'Recent Activity', no_activity_title: 'No activity yet', no_activity: 'Book your first equipment or find labour above', equip_sub: 'Book Equipment / Select equipment & schedule', lbl_equip_type: 'Equipment Type *', lbl_date: 'Date *', lbl_time: 'Time Slot', lbl_area: 'Area', lbl_unit: 'Unit', lbl_duration: 'Duration', lbl_location: 'Location', days: 'day(s)', btn_search_owners: 'Search Owners Nearby', labour_sub: 'Find Labour / Find farm workers nearby', lbl_task: 'Task Type *', lbl_crop: 'Crop', lbl_workers: 'Workers *', lbl_budget: 'Budget per worker/day (₹)', btn_search_workers: 'Search Workers Nearby', results_sub: 'Showing matches near you', results_empty: 'Search for equipment or labour to see results here.', bookings_sub: 'Your bookings & requests', f_all: 'All', f_open: 'Open', f_confirmed: 'Confirmed', f_completed: 'Completed', no_bookings_title: 'No bookings yet', no_bookings: 'Book equipment or labour to get started!', mark_complete: 'Mark Complete', mark_complete_sub: 'Record payment and rate the service', lbl_amount_paid: 'Amount Paid (₹)', lbl_rating: 'Rate the Service ', btn_submit_complete: 'Submit & Complete Booking', btn_back_bookings: '← Back to Bookings', owner_sub: 'Incoming farmer requests near you', no_requests: 'No open requests nearby right now.', submit_offer: 'Submit Your Offer', lbl_arrival: 'Arrival Time', lbl_your_rate: 'Your Rate (₹)', btn_send_offer: 'Send Offer to Farmer', btn_cancel: 'Cancel', voice_modal_title: 'Voice Assistant', voice_modal_sub: 'Tap mic to speak · or type below', voice_tap: 'Tap  to speak, or type below', voice_type_placeholder: "Type: 'Kal tractor chahiye 2 bigha'", btn_close: 'Close' },
+      bn: { sec_main: 'প্রধান মেনু', sec_account: 'অ্যাকাউন্ট', guide_title: 'কিসানসাথী কীভাবে কাজ করে', guide_subtitle: 'ব্যবহার ও পরিচালনা নির্দেশিকা', gs1_title: '১. বলুন বা পরিষেবা বেছে নিন', gs1_desc: 'মাইক টিপে আপনার ভাষায় কথা বলুন বা নীচের বিকল্পগুলি থেকে বেছে নিন।', gs2_title: '২. তাৎক্ষণিক স্থানীয় মিল', gs2_desc: 'GPS প্রযুক্তির মাধ্যমে আপনার কাছের যাচাইকৃত ট্রাক্টর মালিক ও শ্রমিকদের সাথে যোগাযোগ হয়।', gs3_title: '৩. সরাসরি ও স্বচ্ছ অফার', gs3_desc: 'মালিকরা সরাসরি পৌঁছানোর সময় ও বিঘা প্রতি রেট পাঠান। কোনো দালাল নেই।', gs4_title: '৪. নিশ্চিত করুন ও ট্র্যাক করুন', gs4_desc: 'এক ট্যাপে বুকিং কনফার্ম করুন, কাজ শেষ হলে রেটিং ও পর্যালোচনা দিন।', guide_voice_tips: 'ভয়েসে বলে দেখুন (উদাহরণ)', guide_chip1: '"কাল ট্রাক্টর চাই ২ বিঘা"', guide_chip2: '"ফসল কাটার জন্য ৪ জন শ্রমিক কাল"', guide_chip3: '"কাছের রোটাভেটর"', guide_query1: 'কাল ট্রাক্টর চাই ২ বিঘা', guide_query2: 'ফসল কাটার জন্য ৪ জন শ্রমিক কাল', guide_query3: 'কাছের রোটাভেটর', guide_badge_langs: '১৩টি ভারতীয় ভাষা', guide_badge_free: '১০০% সরাসরি ও বিনামূল্যে', greeting: 'নমস্কার', greeting_sub: 'আজ আপনার কী প্রয়োজন?', hero_greeting: 'নমস্কার, কৃষক', nav_home: 'হোম', nav_equip: 'যন্ত্রপাতি বুক করুন', nav_equip_short: 'যন্ত্রপাতি', nav_labour: 'শ্রমিক খুঁজুন', nav_labour_short: 'শ্রমিক', nav_results: 'ফলাফল', nav_bookings: 'আমার বুকিং', nav_bookings_short: 'বুকিং', nav_owner: 'মালিক প্যানেল', nav_owner_short: 'মালিক', nav_lang: 'ভাষা', voice_placeholder: '   বলুন বা টাইপ করুন...', voice_banner_title: 'ভয়েস দিয়ে বলুন', voice_banner_sub: '"কাল সকালে ট্রাক্টর চাই, ২ বিঘার জন্য"', voice_fill_form: 'ভয়েস দিয়ে ফর্ম পূরণ করুন', voice_fill_sub: 'বলুন এবং ফর্ম স্বয়ংক্রিয়ভাবে পূরণ হবে', stat_owners: 'মালিক', stat_workers: 'শ্রমিক', stat_done: 'সম্পন্ন', what_need: 'আপনার কী প্রয়োজন?', qa_equip_title: 'যন্ত্রপাতি বুক করুন', qa_equip_sub: 'ট্রাক্টর, রোটাভেটর, স্প্রেয়ার', qa_labour_title: 'শ্রমিক খুঁজুন', qa_labour_sub: 'ফসল কাটা, বপন, স্প্রে', qa_bookings_title: 'আমার বুকিং', qa_bookings_sub: 'অনুরোধ ট্র্যাক করুন', qa_owner_title: 'মালিক প্যানেল', qa_owner_sub: 'অনুরোধ দেখুন', recent_activity: 'সাম্প্রতিক কার্যকলাপ', no_activity_title: 'কোনো কার্যকলাপ নেই', no_activity: 'উপরে যন্ত্রপাতি বা শ্রমিক বুক করুন', equip_sub: 'যন্ত্রপাতি বুক করুন / যন্ত্রপাতি এবং সময় বেছে নিন', lbl_equip_type: 'যন্ত্রপাতির ধরন *', lbl_date: 'তারিখ *', lbl_time: 'সময়', lbl_area: 'আয়তন', lbl_unit: 'একক', lbl_duration: 'সময়কাল', lbl_location: 'স্থান', days: 'দিন', btn_search_owners: 'কাছের মালিক খুঁজুন', labour_sub: 'শ্রমিক খুঁজুন / কাছের কৃষি শ্রমিক', lbl_task: 'কাজের ধরন *', lbl_crop: 'ফসল', lbl_workers: 'শ্রমিক *', lbl_budget: 'বাজেট প্রতি শ্রমিক/দিন (₹)', btn_search_workers: 'কাছের শ্রমিক খুঁজুন', results_sub: 'আপনার কাছের ফলাফল', results_empty: 'যন্ত্রপাতি বা শ্রমিক খুঁজুন।', bookings_sub: 'আপনার বুকিং এবং অনুরোধ', f_all: 'সব', f_open: 'উন্মুক্ত', f_confirmed: 'নিশ্চিত', f_completed: 'সম্পন্ন', no_bookings_title: 'কোনো বুকিং নেই', no_bookings: 'যন্ত্রপাতি বা শ্রমিক বুক করুন!', mark_complete: 'সম্পন্ন করুন', mark_complete_sub: 'পেমেন্ট ও রেটিং দিন', lbl_amount_paid: 'পরিশোধিত অর্থ (₹)', lbl_rating: 'রেটিং দিন', btn_submit_complete: 'জমা দিন এবং সম্পন্ন করুন', btn_back_bookings: '← বুকিংয়ে ফিরুন', owner_sub: 'কাছের কৃষকদের অনুরোধ', no_requests: 'এখন কোনো অনুরোধ নেই।', submit_offer: 'অফার জমা দিন', lbl_arrival: 'পৌঁছানোর সময়', lbl_your_rate: 'আপনার রেট (₹)', btn_send_offer: 'কৃষককে অফার পাঠান', btn_cancel: 'বাতিল', voice_modal_title: 'ভয়েস সহকারী', voice_modal_sub: 'মাইকে ট্যাপ করুন বা নিচে লিখুন', voice_tap: 'ট্যাপ করুন বা লিখুন', voice_type_placeholder: 'টাইপ করুন: "কাল ট্রাক্টর চাই ২ বিঘা"', btn_close: 'বন্ধ করুন' },
+      mr: { sec_main: 'मुख्य मेनू', sec_account: 'खाते', guide_title: 'किसान साथी कसे कार्य करते', guide_subtitle: 'वापर व कार्यप्रणाली मार्गदर्शक', gs1_title: '१. बोला किंवा सेवा निवडा', gs1_desc: 'हिरवा माइक दाबून आपल्या भाषेत बोला किंवा खालील पर्यायांमधून निवडा.', gs2_title: '२. थेट स्थानिक शोध', gs2_desc: 'स्मार्ट GPS द्वारे आपल्या परिसरातील ट्रॅक्टर मालक आणि शेतमजूर शोधले जातात.', gs3_title: '३. थेट पारदर्शक दर', gs3_desc: 'मालक थेट दर (प्रति एकर/बिघा) आणि वेळ पाठवतात. कोणताही दलाल नाही.', gs4_title: '४. निश्चित करा व ट्रॅक करा', gs4_desc: 'एका टॅपने निश्चित करा, बुकिंग ट्रॅक करा आणि काम संपल्यावर रेटिंग द्या.', guide_voice_tips: 'बोलून पहा (उदाहरणे)', guide_chip1: '"उद्या ट्रॅक्टर हवे २ बिघा"', guide_chip2: '"४ मजूर कापणीसाठी उद्या"', guide_chip3: '"रोटाव्हेटर जवळचे दर"', guide_query1: 'उद्या ट्रॅक्टर हवे २ बिघा', guide_query2: '४ मजूर कापणीसाठी उद्या', guide_query3: 'रोटाव्हेटर जवळचे दर', guide_badge_langs: '१३ भारतीय भाषा', guide_badge_free: '१००% थेट आणि विनामूल्य', greeting: 'नमस्कार ', greeting_sub: 'आज काय हवे आहे?', hero_greeting: 'नमस्कार, शेतकरी ', nav_home: 'मुख्यपृष्ठ', nav_equip: 'उपकरण बुक करा', nav_equip_short: 'उपकरण', nav_labour: 'मजूर शोधा', nav_labour_short: 'मजूर', nav_results: 'निकाल', nav_bookings: 'माझ्या बुकिंग', nav_bookings_short: 'बुकिंग', nav_owner: 'मालक पॅनेल', nav_owner_short: 'मालक', nav_lang: 'भाषा', voice_placeholder: '   बोला किंवा टाइप करा...', voice_banner_title: 'आवाजाने बोला', voice_banner_sub: '"उद्या सकाळी ट्रॅक्टर हवे, २ बिघासाठी"', voice_fill_form: 'आवाजाने फॉर्म भरा', voice_fill_sub: 'बोला आणि फॉर्म भरला जाईल', stat_owners: 'मालक', stat_workers: 'कामगार', stat_done: 'पूर्ण', what_need: 'आपल्याला काय हवे?', qa_equip_title: 'उपकरण बुक करा', qa_equip_sub: 'ट्रॅक्टर, रोटावेटर, स्प्रेयर', qa_labour_title: 'मजूर शोधा', qa_labour_sub: 'कापणी, पेरणी, फवारणी', qa_bookings_title: 'माझ्या बुकिंग', qa_bookings_sub: 'विनंत्या ट्रॅक करा', qa_owner_title: 'मालक पॅनेल', qa_owner_sub: 'येणाऱ्या विनंत्या पहा', recent_activity: 'अलीकडील क्रियाकलाप', no_activity_title: 'क्रियाकलाप नाही', no_activity: 'वरून उपकरण किंवा मजूर बुक करा', equip_sub: 'उपकरण बुक करा', lbl_equip_type: 'उपकरणाचा प्रकार *', lbl_date: 'तारीख *', lbl_time: 'वेळ', lbl_area: 'क्षेत्रफळ', lbl_unit: 'एकक', lbl_duration: 'कालावधी', lbl_location: 'स्थान', days: 'दिवस', btn_search_owners: 'जवळचे मालक शोधा', labour_sub: 'मजूर शोधा', lbl_task: 'कामाचा प्रकार *', lbl_crop: 'पीक', lbl_workers: 'मजूर *', lbl_budget: 'बजेट प्रति कामगार/दिवस (₹)', btn_search_workers: 'जवळचे कामगार शोधा', results_sub: 'जवळचे जुळणारे', results_empty: 'उपकरण किंवा मजूर शोधा.', bookings_sub: 'आपल्या बुकिंग', f_all: 'सर्व', f_open: 'खुले', f_confirmed: 'पुष्टी', f_completed: 'पूर्ण', no_bookings_title: 'बुकिंग नाही', no_bookings: 'उपकरण किंवा मजूर बुक करा!', mark_complete: 'पूर्ण करा', mark_complete_sub: 'पेमेंट आणि रेटिंग नोंदवा', lbl_amount_paid: 'दिलेली रक्कम (₹)', lbl_rating: 'रेटिंग द्या ', btn_submit_complete: 'सबमिट करा', btn_back_bookings: '← बुकिंगकडे परत', owner_sub: 'येणाऱ्या शेतकऱ्यांच्या विनंत्या', no_requests: 'आत्ता कोणतीही विनंती नाही.', submit_offer: 'ऑफर सबमिट करा', lbl_arrival: 'येण्याची वेळ', lbl_your_rate: 'तुमचा दर (₹)', btn_send_offer: 'शेतकऱ्याला ऑफर पाठवा', btn_cancel: 'रद्द करा', voice_modal_title: 'व्हॉइस सहाय्यक', voice_modal_sub: 'माइक दाबा किंवा टाइप करा', voice_tap: ' दाबा किंवा टाइप करा', voice_type_placeholder: "टाइप करा: 'उद्या ट्रॅक्टर हवे 2 बिघा'", btn_close: 'बंद करा' },
+      ta: { sec_main: 'முதன்மை', sec_account: 'கணக்கு', guide_title: 'கிசான்சாதி எவ்வாறு செயல்படுகிறது', guide_subtitle: 'பயன்பாட்டு வழிகாட்டி', gs1_title: '1. பேசவும் அல்லது சேவையைத் தேர்வுசெய்யவும்', gs1_desc: 'பச்சை மைக் பட்டனைத் தட்டி உங்கள் மொழியில் பேசவும் அல்லது கீழே தேர்ந்தெடுக்கவும்.', gs2_title: '2. அருகிலுள்ள பொருத்தங்கள்', gs2_desc: 'GPS மூலம் சரிபார்க்கப்பட்ட டிராக்டர் உரிமையாளர்கள் மற்றும் தொழிலாளர்களை இணைக்கிறது.', gs3_title: '3. நேரடி வெளிப்படையான கட்டணங்கள்', gs3_desc: 'உரிமையாளர்கள் நேரடியாக நேரம் மற்றும் கட்டணங்களை அனுப்புகிறார்கள். இடைத்தரகர்கள் இல்லை.', gs4_title: '4. உறுதிசெய்து கண்காணிக்கவும்', gs4_desc: 'ஒரு தட்டலில் உறுதிசெய்யவும், கண்காணிக்கவும், வேலை முடிந்ததும் மதிப்பீடு அளிக்கவும்.', guide_voice_tips: 'பேசிப் பார்க்கவும் (உதாரணம்)', guide_chip1: '"நாளை டிராக்டர் வேண்டும் 2 பிகா"', guide_chip2: '"நாளை அறுவடைக்கு 4 தொழிலாளர்கள்"', guide_chip3: '"ரோட்டாவேட்டர் அருகிலுள்ள கட்டணம்"', guide_query1: 'நாளை டிராக்டர் வேண்டும் 2 பிகா', guide_query2: 'நாளை அறுவடைக்கு 4 தொழிலாளர்கள்', guide_query3: 'ரோட்டாவேட்டர் அருகிலுள்ள கட்டணம்', guide_badge_langs: '13 இந்திய மொழிகள்', guide_badge_free: '100% நேரடி மற்றும் இலவசம்', greeting: 'வணக்கம் ', greeting_sub: 'இன்று உங்களுக்கு என்ன வேண்டும்?', hero_greeting: 'வணக்கம், விவசாயி ', nav_home: 'முகப்பு', nav_equip: 'உபகரணம் முன்பதிவு', nav_equip_short: 'உபகரணம்', nav_labour: 'தொழிலாளர்', nav_labour_short: 'தொழிலாளர்', nav_results: 'முடிவுகள்', nav_bookings: 'என் முன்பதிவுகள்', nav_bookings_short: 'முன்பதிவு', nav_owner: 'உரிமையாளர்', nav_owner_short: 'உரிமையாளர்', nav_lang: 'மொழி', voice_placeholder: '   பேசுங்கள் அல்லது தட்டச்சு செய்யுங்கள்...', voice_banner_title: 'குரலில் பேசுங்கள்', voice_banner_sub: '"நாளை காலை டிராக்டர் வேண்டும், 2 பிகா"', voice_fill_form: 'குரலில் படிவம் நிரப்பவும்', voice_fill_sub: 'பேசுங்கள் படிவம் தானாக நிரம்பும்', stat_owners: 'உரிமையாளர்கள்', stat_workers: 'தொழிலாளர்கள்', stat_done: 'முடிந்தவை', what_need: 'உங்களுக்கு என்ன வேண்டும்?', qa_equip_title: 'உபகரணம் முன்பதிவு', qa_equip_sub: 'டிராக்டர், ரோட்டவேட்டர், ஸ்ப்ரேயர்', qa_labour_title: 'தொழிலாளர் தேடுங்கள்', qa_labour_sub: 'அறுவடை, விதைப்பு, தெளிப்பு', qa_bookings_title: 'என் முன்பதிவுகள்', qa_bookings_sub: 'கோரிக்கைகளை கண்காணிக்கவும்', qa_owner_title: 'உரிமையாளர் பலகம்', qa_owner_sub: 'வரும் கோரிக்கைகளை பாருங்கள்', recent_activity: 'சமீபத்திய செயல்பாடு', no_activity_title: 'செயல்பாடு இல்லை', no_activity: 'உபகரணம் அல்லது தொழிலாளர் முன்பதிவு செய்யுங்கள்', equip_sub: 'உபகரணம் முன்பதிவு செய்யுங்கள்', lbl_equip_type: 'உபகரண வகை *', lbl_date: 'தேதி *', lbl_time: 'நேரம்', lbl_area: 'பரப்பளவு', lbl_unit: 'அலகு', lbl_duration: 'கால அளவு', lbl_location: 'இடம்', days: 'நாட்கள்', btn_search_owners: 'அருகில் உள்ளவர்களை தேடு', labour_sub: 'தொழிலாளர் தேடுங்கள்', lbl_task: 'வேலை வகை *', lbl_crop: 'பயிர்', lbl_workers: 'தொழிலாளர்கள் *', lbl_budget: 'தொழிலாளர்/நாள் பட்ஜெட் (₹)', btn_search_workers: 'தொழிலாளர்களை தேடு', results_sub: 'அருகில் உள்ள பொருத்தங்கள்', results_empty: 'உபகரணம் அல்லது தொழிலாளர் தேடுங்கள்.', bookings_sub: 'உங்கள் முன்பதிவுகள்', f_all: 'அனைத்தும்', f_open: 'திறந்த', f_confirmed: 'உறுதி', f_completed: 'முடிந்தது', no_bookings_title: 'முன்பதிவு இல்லை', no_bookings: 'முன்பதிவு செய்யுங்கள்!', mark_complete: 'முடிக்கவும்', mark_complete_sub: 'கட்டணம் மற்றும் மதிப்பீடு', lbl_amount_paid: 'செலுத்திய தொகை (₹)', lbl_rating: 'மதிப்பிடுங்கள் ', btn_submit_complete: 'சமர்ப்பிக்கவும்', btn_back_bookings: '← திரும்பு', owner_sub: 'வரும் விவசாயி கோரிக்கைகள்', no_requests: 'கோரிக்கைகள் இல்லை.', submit_offer: 'சலுகை சமர்ப்பிக்கவும்', lbl_arrival: 'வரும் நேரம்', lbl_your_rate: 'உங்கள் விலை (₹)', btn_send_offer: 'சலுகை அனுப்பவும்', btn_cancel: 'ரத்து', voice_modal_title: 'குரல் உதவியாளர்', voice_modal_sub: 'மைக் அழுத்தவும் அல்லது தட்டச்சு செய்யவும்', voice_tap: ' அழுத்தவும் அல்லது தட்டச்சு செய்யவும்', voice_type_placeholder: "தட்டச்சு: 'நாளை டிராக்டர் 2 பிகா'", btn_close: 'மூடவும்' },
+      te: { sec_main: 'ప్రధాన మెను', sec_account: 'ఖాతా', guide_title: 'కిసాన్ సాథీ ఎలా పనిచేస్తుంది', guide_subtitle: 'వినియోగ ప్రక్రియ మార్గదర్శి', gs1_title: '1. మాట్లాడండి లేదా సేవను ఎంచుకోండి', gs1_desc: 'ఆకుపచ్చ మైక్‌ను నొక్కి మీ భాషలో మాట్లాడండి లేదా కింద ఉన్న ఎంపికలను ఎంచుకోండి.', gs2_title: '2. సమీప ట్రాక్టర్లు మరియు కూలీలు', gs2_desc: 'GPS ద్వారా మీ దగ్గరలోని ధృవీకరించబడిన ట్రాక్టర్ యజమానులు మరియు కూలీలను కనుగొంటుంది.', gs3_title: '3. ప్రత్యక్ష మరియు పారదర్శక ధరలు', gs3_desc: 'యజమానులు నేరుగా వచ్చే సమయం మరియు ఎకరా/బిఘా రేట్లు పంపుతారు. దళారులు లేరు.', gs4_title: '4. నిర్ధారించండి మరియు ట్రాక్ చేయండి', gs4_desc: 'ఒకే ట్యాప్‌తో నిర్ధారించండి, బుకింగ్‌ను ట్రాక్ చేయండి, పని ముగిసిన తర్వాత రేటింగ్ ఇవ్వండి.', guide_voice_tips: 'మాట్లాడి ప్రయత్నించండి (ఉదాహరణ)', guide_chip1: '"రేపు ట్రాక్టర్ కావాలి 2 బిఘా"', guide_chip2: '"కోత కోసం రేపు 4 కూలీలు"', guide_chip3: '"రోటవేటర్ సమీప రేటు"', guide_query1: 'రేపు ట్రాక్టర్ కావాలి 2 బిఘా', guide_query2: 'కోత కోసం రేపు 4 కూలీలు', guide_query3: 'రోటవేటర్ సమీప రేటు', guide_badge_langs: '13 భారతీయ భాషలు', guide_badge_free: '100% ప్రత్యక్షం & ఉచితం', greeting: 'నమస్కారం ', greeting_sub: 'ఈరోజు మీకు ఏమి కావాలి?', hero_greeting: 'నమస్కారం, రైతు ', nav_home: 'హోమ్', nav_equip: 'పరికరం బుక్', nav_equip_short: 'పరికరం', nav_labour: 'కూలీలు', nav_labour_short: 'కూలీలు', nav_results: 'ఫలితాలు', nav_bookings: 'నా బుకింగులు', nav_bookings_short: 'బుకింగులు', nav_owner: 'యజమాని', nav_owner_short: 'యజమాని', nav_lang: 'భాష', voice_placeholder: '   మాట్లాడండి లేదా టైప్ చేయండి...', voice_banner_title: 'వాయిస్ ద్వారా మాట్లాడండి', voice_banner_sub: '"రేపు ఉదయం ట్రాక్టర్ కావాలి, 2 బిఘా"', voice_fill_form: 'వాయిస్ ద్వారా ఫారం పూరించండి', voice_fill_sub: 'మాట్లాడండి ఫారం ఆటోమేటిగ్గా పూరవుతుంది', stat_owners: 'యజమానులు', stat_workers: 'కూలీలు', stat_done: 'పూర్తి', what_need: 'మీకు ఏమి కావాలి?', qa_equip_title: 'పరికరం బుక్', qa_equip_sub: 'ట్రాక్టర్, రొటావేటర్, స్ప్రేయర్', qa_labour_title: 'కూలీలను వెతకండి', qa_labour_sub: 'కోత, విత్తనాలు, పిచికారీ', qa_bookings_title: 'నా బుకింగులు', qa_bookings_sub: 'అభ్యర్థనలు ట్రాక్', qa_owner_title: 'యజమాని పానెల్', qa_owner_sub: 'అభ్యర్థనలు చూడండి', recent_activity: 'ఇటీవలి కార్యకలాపాలు', no_activity_title: 'కార్యకలాపాలు లేవు', no_activity: 'పరికరం లేదా కూలీలను బుక్ చేయండి', equip_sub: 'పరికరం బుక్ చేయండి', lbl_equip_type: 'పరికరం రకం *', lbl_date: 'తేదీ *', lbl_time: 'సమయం', lbl_area: 'విస్తీర్ణం', lbl_unit: 'యూనిట్', lbl_duration: 'వ్యవధి', lbl_location: 'స్థానం', days: 'రోజులు', btn_search_owners: 'యజమానులను వెతకండి', labour_sub: 'కూలీలను వెతకండి', lbl_task: 'పని రకం *', lbl_crop: 'పంట', lbl_workers: 'కూలీలు *', lbl_budget: 'బడ్జెట్ కూలీకి/రోజుకు (₹)', btn_search_workers: 'కూలీలను వెతకండి', results_sub: 'మీ దగ్గర మ్యాచులు', results_empty: 'పరికరం లేదా కూలీలను వెతకండి.', bookings_sub: 'మీ బుకింగులు', f_all: 'అన్నీ', f_open: 'తెరిచి', f_confirmed: 'నిర్ధారించబడింది', f_completed: 'పూర్తయింది', no_bookings_title: 'బుకింగులు లేవు', no_bookings: 'బుక్ చేయండి!', mark_complete: 'పూర్తి చేయండి', mark_complete_sub: 'చెల్లింపు మరియు రేటింగ్', lbl_amount_paid: 'చెల్లించిన మొత్తం (₹)', lbl_rating: 'రేట్ చేయండి ', btn_submit_complete: 'సమర్పించండి', btn_back_bookings: '← వెనక్కి', owner_sub: 'వచ్చే రైతు అభ్యర్థనలు', no_requests: 'అభ్యర్థనలు లేవు.', submit_offer: 'ఆఫర్ సమర్పించండి', lbl_arrival: 'రాక సమయం', lbl_your_rate: 'మీ రేటు (₹)', btn_send_offer: 'ఆఫర్ పంపండి', btn_cancel: 'రద్దు', voice_modal_title: 'వాయిస్ అసిస్టెంట్', voice_modal_sub: 'మైక్ నొక్కండి లేదా టైప్ చేయండి', voice_tap: ' నొక్కండి లేదా టైప్ చేయండి', voice_type_placeholder: "టైప్: 'రేపు ట్రాక్టర్ 2 బిఘా'", btn_close: 'మూసివేయండి' },
+      kn: { sec_main: 'ಮುಖ್ಯ ಮೆನು', sec_account: 'ಖಾತೆ', guide_title: 'ಕಿಸಾನ್ ಸಾಥಿ ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ', guide_subtitle: 'ಬಳಕೆಯ ಹಂತಗಳ ಮಾರ್ಗದರ್ಶಿ', gs1_title: '1. ಮಾತನಾಡಿ ಅಥವಾ ಸೇವೆಯನ್ನು ಆರಿಸಿ', gs1_desc: 'ಹಸಿರು ಮೈಕ್ ಒತ್ತಿ ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿ ಅಥವಾ ಕೆಳಗಿನ ಆಯ್ಕೆಗಳನ್ನು ಆರಿಸಿ.', gs2_title: '2. ಸಮೀಪದ ಮಾಲೀಕರು ಮತ್ತು ಕೂಲಿಗಳು', gs2_desc: 'GPS ಮೂಲಕ ನಿಮ್ಮ ಹತ್ತಿರದ ಪರಿಶೀಲಿತ ಟ್ರ್ಯಾಕ್ಟರ್ ಮಾಲೀಕರು ಮತ್ತು ಕೃಷಿ ಕಾರ್ಮಿಕರನ್ನು ಸಂಪರ್ಕಿಸುತ್ತದೆ.', gs3_title: '3. ನೇರ ಮತ್ತು ಪಾರದರ್ಶಕ ದರಗಳು', gs3_desc: 'ಮಾಲೀಕರು ನೇರವಾಗಿ ತಲುಪುವ ಸಮಯ ಮತ್ತು ಎಕರೆ/ಬಿಘಾ ದರಗಳನ್ನು ಕಳುಹಿಸುತ್ತಾರೆ. ದಲ್ಲಾಳಿಗಳಿಲ್ಲ.', gs4_title: '4. ದೃಢೀಕರಿಸಿ ಮತ್ತು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ', gs4_desc: 'ಒಂದೇ ಟ್ಯಾಪ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ, ಬುಕಿಂಗ್ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ, ಕೆಲಸ ಮುಗಿದ ನಂತರ ರೇಟಿಂಗ್ ನೀಡಿ.', guide_voice_tips: 'ಧ್ವನಿ ಆಜ್ಞೆಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ', guide_chip1: '"ನಾಳೆ ಟ್ರ್ಯಾಕ್ಟರ್ ಬೇಕು 2 ಬಿಘಾ"', guide_chip2: '"ನಾಳೆ ಕೊಯ್ಲಿಗೆ 4 ಕೂಲಿಗಳು"', guide_chip3: '"ರೋಟಾವೇಟರ್ ಸಮೀಪದ ದರ"', guide_query1: 'ನಾಳೆ ಟ್ರ್ಯಾಕ್ಟರ್ ಬೇಕು 2 ಬಿಘಾ', guide_query2: 'ನಾಳೆ ಕೊಯ್ಲಿಗೆ 4 ಕೂಲಿಗಳು', guide_query3: 'ರೋಟಾವೇಟರ್ ಸಮೀಪದ ದರ', guide_badge_langs: '13 ಭಾರತೀಯ ಭಾಷೆಗಳು', guide_badge_free: '100% ನೇರ ಮತ್ತು ಉಚಿತ', greeting: 'ನಮಸ್ಕಾರ ', greeting_sub: 'ಇಂದು ನಿಮಗೆ ಏನು ಬೇಕು?', hero_greeting: 'ನಮಸ್ಕಾರ, ರೈತ ', nav_home: 'ಮುಖ್ಯಪುಟ', nav_equip: 'ಉಪಕರಣ ಬುಕ್ ಮಾಡಿ', nav_equip_short: 'ಉಪಕರಣ', nav_labour: 'ಕೂಲಿ ಹುಡುಕಿ', nav_labour_short: 'ಕೂಲಿ', nav_results: 'ಫಲಿತಾಂಶ', nav_bookings: 'ನನ್ನ ಬುಕಿಂಗ್', nav_bookings_short: 'ಬುಕಿಂಗ್', nav_owner: 'ಮಾಲೀಕ', nav_owner_short: 'ಮಾಲೀಕ', nav_lang: 'ಭಾಷೆ', voice_placeholder: '   ಮಾತನಾಡಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ...', voice_banner_title: 'ಧ್ವನಿಯಲ್ಲಿ ಮಾತನಾಡಿ', voice_banner_sub: '"ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಟ್ರ್ಯಾಕ್ಟರ್ ಬೇಕು, 2 ಬಿಘಾ"', voice_fill_form: 'ಧ್ವನಿಯಲ್ಲಿ ಫಾರ್ಮ್ ತುಂಬಿ', voice_fill_sub: 'ಮಾತನಾಡಿ, ಫಾರ್ಮ್ ತನ್ನಷ್ಟಕ್ಕೆ ತುಂಬುತ್ತದೆ', stat_owners: 'ಮಾಲೀಕರು', stat_workers: 'ಕಾರ್ಮಿಕರು', stat_done: 'ಮುಗಿದವು', what_need: 'ನಿಮಗೆ ಏನು ಬೇಕು?', qa_equip_title: 'ಉಪಕರಣ ಬುಕ್ ಮಾಡಿ', qa_equip_sub: 'ಟ್ರ್ಯಾಕ್ಟರ್, ರೊಟಾವೇಟರ್, ಸ್ಪ್ರೇಯರ್', qa_labour_title: 'ಕೂಲಿ ಹುಡುಕಿ', qa_labour_sub: 'ಕೊಯ್ಲು, ಬಿತ್ತನೆ, ಸಿಂಪಡಣೆ', qa_bookings_title: 'ನನ್ನ ಬುಕಿಂಗ್', qa_bookings_sub: 'ವಿನಂತಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ', qa_owner_title: 'ಮಾಲೀಕ ಫಲಕ', qa_owner_sub: 'ಬರುವ ವಿನಂತಿಗಳನ್ನು ನೋಡಿ', recent_activity: 'ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ', no_activity_title: 'ಚಟುವಟಿಕೆ ಇಲ್ಲ', no_activity: 'ಉಪಕರಣ ಅಥವಾ ಕೂಲಿ ಬುಕ್ ಮಾಡಿ', equip_sub: 'ಉಪಕರಣ ಬುಕ್ ಮಾಡಿ', lbl_equip_type: 'ಉಪಕರಣ ಪ್ರಕಾರ *', lbl_date: 'ದಿನಾಂಕ *', lbl_time: 'ಸಮಯ', lbl_area: 'ಪ್ರದೇಶ', lbl_unit: 'ಏಕಕ', lbl_duration: 'ಅವಧಿ', lbl_location: 'ಸ್ಥಳ', days: 'ದಿನಗಳು', btn_search_owners: 'ಸಮೀಪದ ಮಾಲೀಕರನ್ನು ಹುಡುಕಿ', labour_sub: 'ಕೂಲಿ ಹುಡುಕಿ', lbl_task: 'ಕೆಲಸದ ಪ್ರಕಾರ *', lbl_crop: 'ಬೆಳೆ', lbl_workers: 'ಕಾರ್ಮಿಕರು *', lbl_budget: 'ಬಜೆಟ್ ಪ್ರತಿ ಕಾರ್ಮಿಕ/ದಿನ (₹)', btn_search_workers: 'ಸಮೀಪದ ಕಾರ್ಮಿಕರನ್ನು ಹುಡುಕಿ', results_sub: 'ಸಮೀಪದ ಹೊಂದಾಣಿಕೆಗಳು', results_empty: 'ಉಪಕರಣ ಅಥವಾ ಕೂಲಿ ಹುಡುಕಿ.', bookings_sub: 'ನಿಮ್ಮ ಬುಕಿಂಗ್', f_all: 'ಎಲ್ಲಾ', f_open: 'ತೆರೆದ', f_confirmed: 'ದೃಢಪಡಿಸಿದ', f_completed: 'ಪೂರ್ಣ', no_bookings_title: 'ಬುಕಿಂಗ್ ಇಲ್ಲ', no_bookings: 'ಬುಕ್ ಮಾಡಿ!', mark_complete: 'ಪೂರ್ಣ ಮಾಡಿ', mark_complete_sub: 'ಪಾವತಿ ಮತ್ತು ರೇಟಿಂಗ್', lbl_amount_paid: 'ಪಾವತಿಸಿದ ಮೊತ್ತ (₹)', lbl_rating: 'ರೇಟ್ ಮಾಡಿ ', btn_submit_complete: 'ಸಬ್ಮಿಟ್ ಮಾಡಿ', btn_back_bookings: '← ಹಿಂತಿರುಗಿ', owner_sub: 'ಬರುವ ರೈತರ ವಿನಂತಿಗಳು', no_requests: 'ವಿನಂತಿಗಳಿಲ್ಲ.', submit_offer: 'ಆಫರ್ ಸಲ್ಲಿಸಿ', lbl_arrival: 'ಬರುವ ಸಮಯ', lbl_your_rate: 'ನಿಮ್ಮ ದರ (₹)', btn_send_offer: 'ರೈತರಿಗೆ ಆಫರ್ ಕಳುಹಿಸಿ', btn_cancel: 'ರದ್ದು ಮಾಡಿ', voice_modal_title: 'ಧ್ವನಿ ಸಹಾಯಕ', voice_modal_sub: 'ಮೈಕ್ ಒತ್ತಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ', voice_tap: ' ಒತ್ತಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ', voice_type_placeholder: "ಟೈಪ್: 'ನಾಳೆ ಟ್ರ್ಯಾಕ್ಟರ್ 2 ಬಿಘಾ'", btn_close: 'ಮುಚ್ಚಿ' },
+      ml: { sec_main: 'പ്രധാന മെനു', sec_account: 'അക്കൗണ്ട്', guide_title: 'കിസാൻസാഥി എങ്ങനെ പ്രവർത്തിക്കുന്നു', guide_subtitle: 'ഉപയോഗ രീതിയും മാർഗ്ഗനിർദ്ദേശവും', gs1_title: '1. സംസാരിക്കൂ അല്ലെങ്കിൽ തിരഞ്ഞെടുക്കൂ', gs1_desc: 'പച്ച മൈക്കിൽ ടാപ്പ് ചെയ്ത് നിങ്ങളുടെ ഭാഷയിൽ സംസാരിക്കൂ അല്ലെങ്കിൽ താഴെ നിന്ന് തിരഞ്ഞെടുക്കൂ.', gs2_title: '2. അടുത്തുള്ള ഉടമകളും തൊഴിലാളികളും', gs2_desc: 'GPS വഴി നിങ്ങളുടെ പ്രദേശത്തെ ട്രാക്ടർ ഉടമകളെയും തൊഴിലാളികളെയും കണ്ടെത്തുന്നു.', gs3_title: '3. നേരിട്ടുള്ള സുതാര്യ നിരക്കുകൾ', gs3_desc: 'ഇടനിലക്കാരില്ലാതെ ഉടമകൾ നേരിട്ട് എത്തുന്ന സമയവും നിരക്കും അയക്കുന്നു.', gs4_title: '4. ഉറപ്പാക്കൂ, ട്രാക്ക് ചെയ്യൂ', gs4_desc: 'ഒരു ടാപ്പിൽ ബുക്കിംഗ് സ്ഥിരീകരിക്കൂ, ട്രാക്ക് ചെയ്യൂ, ജോലിക്ക് ശേഷം റേറ്റിംഗ് നൽകൂ.', guide_voice_tips: 'വോയ്സ് കമാൻഡുകൾ പരീക്ഷിക്കൂ', guide_chip1: '"നാളെ ട്രാക്ടർ വേണം 2 ബിഘ"', guide_chip2: '"കൊയ്ത്തിന് നാളെ 4 തൊഴിലാളികൾ"', guide_chip3: '"റോട്ടവേറ്റർ സമീപ നിരക്ക്"', guide_query1: 'നാളെ ട്രാക്ടർ വേണം 2 ബിഘ', guide_query2: 'കൊയ്ത്തിന് നാളെ 4 തൊഴിലാളികൾ', guide_query3: 'റോട്ടവേറ്റർ സമീപ നിരക്ക്', guide_badge_langs: '13 ഇന്ത്യൻ ഭാഷകൾ', guide_badge_free: '100% നേരിട്ടുള്ളതും സൗജന്യവും', greeting: 'നമസ്കാരം ', greeting_sub: 'ഇന്ന് നിങ്ങൾക്ക് എന്ത് വേണം?', hero_greeting: 'നമസ്കാരം, കർഷക ', nav_home: 'ഹോം', nav_equip: 'ഉപകരണം ബുക്ക്', nav_equip_short: 'ഉപകരണം', nav_labour: 'തൊഴിലാളി', nav_labour_short: 'തൊഴിലാളി', nav_results: 'ഫലങ്ങൾ', nav_bookings: 'എന്റെ ബുക്കിങ്', nav_bookings_short: 'ബുക്കിങ്', nav_owner: 'ഉടമ', nav_owner_short: 'ഉടമ', nav_lang: 'ഭാഷ', voice_placeholder: '   സംസാരിക്കൂ അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യൂ...', voice_banner_title: 'ശബ്ദത്തിൽ സംസാരിക്കൂ', voice_banner_sub: '"ನಾളെ രാവിലെ ട്രാക്ടർ വേണം, 2 ബിഘ"', voice_fill_form: 'ശബ്ദം ഉപയോഗിച്ച് ഫോം പൂരിപ്പിക്കൂ', voice_fill_sub: 'സംസാരിക്കൂ, ഫോം സ്വയം പൂരിക്കും', stat_owners: 'ഉടമകൾ', stat_workers: 'തൊഴിലാളികൾ', stat_done: 'ചെയ്തവ', what_need: 'നിങ്ങൾക്ക് എന്ത് വേണം?', qa_equip_title: 'ഉപകരണം ബുക്ക്', qa_equip_sub: 'ട്രാക്ടർ, റൊട്ടവേറ്റർ, സ്പ്രേയർ', qa_labour_title: 'തൊഴിലാളി കണ്ടെത്തൂ', qa_labour_sub: 'കൊയ്ത്ത്, വിതയ്ക്കൽ, സ്പ്രേ', qa_bookings_title: 'എന്റെ ബുക്കിങ്', qa_bookings_sub: 'അഭ്യർഥനകൾ ട്രാക്ക്', qa_owner_title: 'ഉടമ പാനൽ', qa_owner_sub: 'വരുന്ന അഭ്യർഥനകൾ', recent_activity: 'സമീപകാല പ്രവർത്തനം', no_activity_title: 'പ്രവർത്തനം ഇല്ല', no_activity: 'ഉപകരണം അല്ലെങ്കിൽ തൊഴിലാളി ബുക്ക് ചെയ്യൂ', equip_sub: 'ഉപകരണം ബുക്ക് ചെയ്യൂ', lbl_equip_type: 'ഉപകരണ തരം *', lbl_date: 'തീയതി *', lbl_time: 'സമയം', lbl_area: 'വിസ്തൃതി', lbl_unit: 'യൂണിറ്റ്', lbl_duration: 'ദൈർഘ്യം', lbl_location: 'സ്ഥലം', days: 'ദിവസം', btn_search_owners: 'ഉടമകളെ കണ്ടെത്തൂ', labour_sub: 'തൊഴിലാളി കണ്ടെത്തൂ', lbl_task: 'ജോലി തരം *', lbl_crop: 'വിള', lbl_workers: 'തൊഴിലാളികൾ *', lbl_budget: 'ബഡ്ജറ്റ് (₹)', btn_search_workers: 'തൊഴിലാളികളെ കണ്ടെത്തൂ', results_sub: 'നിങ്ങൾക്ക് അടുത്തുള്ള ഫലങ്ങൾ', results_empty: 'ഉപകരണം അല്ലെങ്കിൽ തൊഴിലാളി തിരയൂ.', bookings_sub: 'നിങ്ങളുടെ ബുക്കിങ്ങുകൾ', f_all: 'എല്ലാം', f_open: 'തുറന്നത്', f_confirmed: 'സ്ഥിരീകരിച്ചത്', f_completed: 'പൂർത്തിയായത്', no_bookings_title: 'ബുക്കിങ് ഇല്ല', no_bookings: 'ബുക്ക് ചെയ്യൂ!', mark_complete: 'പൂർത്തിയാക്കൂ', mark_complete_sub: 'പേമെന്റും റേറ്റിങ്ങും', lbl_amount_paid: 'നൽകിയ തുക (₹)', lbl_rating: 'റേറ്റ് ചെയ്യൂ ', btn_submit_complete: 'സബ്മിറ്റ് ചെയ്യൂ', btn_back_bookings: '← തിരികെ', owner_sub: 'വരുന്ന കർഷക അഭ്യർഥനകൾ', no_requests: 'അഭ്യർഥനകൾ ഇല്ല.', submit_offer: 'ഓഫർ സമർപ്പിക്കൂ', lbl_arrival: 'വരവ് സമയം', lbl_your_rate: 'നിരക്ക് (₹)', btn_send_offer: 'ഓഫർ അയക്കൂ', btn_cancel: 'റദ്ദ്', voice_modal_title: 'വോയ്സ് അസിസ്റ്റന്റ്', voice_modal_sub: 'ടാപ്പ് ചെയ്ത് സംസാരിക്കൂ', voice_tap: ' ടാപ്പ് ചെയ്ത് സംസാരിക്കൂ', voice_type_placeholder: "ടൈപ്: 'നാളെ ട്രാക്ടർ 2 ബിഘ'", btn_close: 'അടയ്ക്കൂ' },
+      gu: { sec_main: 'મુખ્ય મેનુ', sec_account: 'ખાતું', guide_title: 'કિસાન સાથી કેવી રીતે કાર્ય કરે છે', guide_subtitle: 'ઉપયોગ અને પ્રક્રિયા માર્ગદર્શિકા', gs1_title: '૧. બોલો અથવા સેવા પસંદ કરો', gs1_desc: 'લીલા માઇક પર ટૅપ કરીને તમારી ભાષામાં બોલો અથવા નીચેથી પસંદ કરો.', gs2_title: '૨. નજીકના માલિકો અને મજૂરો', gs2_desc: 'GPS દ્વારા તમારી આસપાસના ચકાસાયેલ ટ્રેક્ટર માલિકો અને મજૂરો તુરંત મળે છે.', gs3_title: '૩. સીધા અને પારદર્શક દરો', gs3_desc: 'માલિકો સીધા આગમન સમય અને વીઘા દીઠ ભાવ મોકલે છે. કોઈ વચેટિયા નથી.', gs4_title: '૪. કન્ફર્મ કરો અને ટ્રૅક કરો', gs4_desc: 'એક ટૅપમાં બુકિંગ કન્ફર્મ કરો, ટ્રૅક કરો અને કામ પૂરું થાય ત્યારે રેટિંગ આપો.', guide_voice_tips: 'બોલીને જુઓ (ઉદાહરણ)', guide_chip1: '"કાલે ટ્રેક્ટર જોઈએ ૨ વીઘા માટે"', guide_chip2: '"કાપણી માટે ૪ મજૂર કાલે"', guide_chip3: '"રોટોવેટર નજીકનો ભાવ"', guide_query1: 'કાલે ટ્રેક્ટર જોઈએ ૨ વીઘા માટે', guide_query2: 'કાપણી માટે ૪ મજૂર કાલે', guide_query3: 'રોટોવેટર નજીકનો ભાવ', guide_badge_langs: '૧૩ ભારતીય ભાષાઓ', guide_badge_free: '૧૦૦% સીધું અને મફત', greeting: 'નમસ્તે ', greeting_sub: 'આજે તમને શું જોઈએ?', hero_greeting: 'નમસ્તે, ખેડૂત ', nav_home: 'હોમ', nav_equip: 'સાધન બુક', nav_equip_short: 'સાધન', nav_labour: 'મજૂર', nav_labour_short: 'મજૂર', nav_results: 'પરિણામ', nav_bookings: 'મારી બુકિંગ', nav_bookings_short: 'બુકિંગ', nav_owner: 'માલિક', nav_owner_short: 'માલિક', nav_lang: 'ભાષા', voice_placeholder: '   બોલો અથવા ટાઇપ કરો...', voice_banner_title: 'અવાજથી બોલો', voice_banner_sub: '"કાલે સવારે ટ્રૅક્ટર જોઈએ, 2 વીઘા માટે"', voice_fill_form: 'અવાજ વડે ફૉર્મ ભરો', voice_fill_sub: 'બોલો અને ફૉર્મ ભરાઈ જશે', stat_owners: 'માલિકો', stat_workers: 'મજૂરો', stat_done: 'પૂર્ણ', what_need: 'તમને શું જોઈએ?', qa_equip_title: 'સાધન બુક', qa_equip_sub: 'ટ્રૅક્ટર, રૉટૅવૅટર, સ્પ્રૅ', qa_labour_title: 'મજૂર શોધો', qa_labour_sub: 'કાપણી, વાવણી, છંટકાવ', qa_bookings_title: 'મારી બુકિંગ', qa_bookings_sub: 'વિનંતી ટ્રૅક', qa_owner_title: 'માલિક પૅનલ', qa_owner_sub: 'વિનંતી જુઓ', recent_activity: 'તાજેતરની પ્રવૃત્તિ', no_activity_title: 'પ્રવૃત્તિ નથી', no_activity: 'સાધન અથવા મજૂર બુક કરો', equip_sub: 'સાધન બુક', lbl_equip_type: 'સાધન *', lbl_date: 'તારીખ *', lbl_time: 'સમય', lbl_area: 'ક્ષેત્ર', lbl_unit: 'એકમ', lbl_duration: 'સમયગાળો', lbl_location: 'સ્થળ', days: 'દિવસ', btn_search_owners: 'માલિક શોધો', labour_sub: 'મજૂર શોધો', lbl_task: 'કામ *', lbl_crop: 'પાક', lbl_workers: 'મજૂર *', lbl_budget: 'બજેટ (₹)', btn_search_workers: 'મજૂર શોધો', results_sub: 'નજીકના મૅચ', results_empty: 'સાધન અથવા મજૂર શોધો.', bookings_sub: 'તમારી બુકિંગ', f_all: 'બધા', f_open: 'ખુલ્લા', f_confirmed: 'પુષ્ટિ', f_completed: 'પૂર્ણ', no_bookings_title: 'બુકિંગ નથી', no_bookings: 'બુક કરો!', mark_complete: 'પૂર્ણ', mark_complete_sub: 'ચૂકવણી અને રેટિંગ', lbl_amount_paid: 'ચૂકવણી (₹)', lbl_rating: 'રેટ કરો ', btn_submit_complete: 'સબમિટ', btn_back_bookings: '← પાછળ', owner_sub: 'ખેડૂત વિનંતી', no_requests: 'વિનંતી નથી.', submit_offer: 'ઑફર', lbl_arrival: 'સમય', lbl_your_rate: 'દર (₹)', btn_send_offer: 'ઑફર મોકલો', btn_cancel: 'રદ', voice_modal_title: 'વૉઇસ', voice_modal_sub: 'ટૅપ કરો અથવા ટાઇપ', voice_tap: ' ટૅપ અથવા ટાઇપ', voice_type_placeholder: "'ટ્રૅક્ટર 2 વીઘા'", btn_close: 'બંધ' },
+      pa: { sec_main: 'ਮੁੱਖ ਮੀਨੂ', sec_account: 'ਖਾਤਾ', guide_title: 'ਕਿਸਾਨ ਸਾਥੀ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ', guide_subtitle: 'ਵਰਤੋਂ ਅਤੇ ਕਾਰਜਪ੍ਰਣਾਲੀ ਗਾਈਡ', gs1_title: '1. ਬੋਲੋ ਜਾਂ ਸੇਵਾ ਚੁਣੋ', gs1_desc: 'ਹਰੇ ਮਾਈਕ ਨੂੰ ਦਬਾ ਕੇ ਆਪਣੀ ਬੋਲੀ ਵਿੱਚ ਬੋਲੋ ਜਾਂ ਹੇਠਾਂ ਦਿੱਤੇ ਵਿਕਲਪਾਂ ਵਿੱਚੋਂ ਚੁਣੋ।', gs2_title: '2. ਨੇੜਲੇ ਮਾਲਕ ਤੇ ਮਜ਼ਦੂਰ', gs2_desc: 'GPS ਨਾਲ ਤੁਹਾਡੇ ਨੇੜਲੇ ਪ੍ਰਮਾਣਿਤ ਟ੍ਰੈਕਟਰ ਮਾਲਕ ਅਤੇ ਖੇਤ ਮਜ਼ਦੂਰ ਤੁਰੰਤ ਮਿਲਦੇ ਹਨ।', gs3_title: '3. ਸਿੱਧੇ ਅਤੇ ਪਾਰਦਰਸ਼ੀ ਰੇਟ', gs3_desc: 'ਮਾਲਕ ਸਿੱਧਾ ਸਮਾਂ ਅਤੇ ਪ੍ਰਤੀ ਕਿੱਲਾ/ਬਿੱਘਾ ਰੇਟ ਭੇਜਦੇ ਹਨ। ਕੋਈ ਵਿਚੋਲਾ ਨਹੀਂ।', gs4_title: '4. ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ ਟ੍ਰੈਕ ਕਰੋ', gs4_desc: 'ਇੱਕ ਟੈਪ ਨਾਲ ਪੁਸ਼ਟੀ ਕਰੋ, ਬੁਕਿੰਗ ਟ੍ਰੈਕ ਕਰੋ ਅਤੇ ਕੰਮ ਪੂਰਾ ਹੋਣ ਤੇ ਰੇਟਿੰਗ ਦਿਓ।', guide_voice_tips: 'ਬੋਲ ਕੇ ਦੇਖੋ (ਉਦਾਹਰਣ)', guide_chip1: '"ਕੱਲ੍ਹ ਟ੍ਰੈਕਟਰ ਚਾਹੀਦਾ 2 ਬਿੱਘੇ ਲਈ"', guide_chip2: '"ਵਾਢੀ ਲਈ 4 ਮਜ਼ਦੂਰ ਕੱਲ੍ਹ"', guide_chip3: '"ਰੋਟਾਵੇਟਰ ਨੇੜੇ ਦਾ ਰੇਟ"', guide_query1: 'ਕੱਲ੍ਹ ਟ੍ਰੈਕਟਰ ਚਾਹੀਦਾ 2 ਬਿੱਘੇ ਲਈ', guide_query2: 'ਵਾਢੀ ਲਈ 4 ਮਜ਼ਦੂਰ ਕੱਲ੍ਹ', guide_query3: 'ਰੋਟਾਵੇਟਰ ਨੇੜੇ ਦਾ ਰੇਟ', guide_badge_langs: '13 ਭਾਰਤੀ ਭਾਸ਼ਾਵਾਂ', guide_badge_free: '100% ਸਿੱਧਾ ਅਤੇ ਮੁਫ਼ਤ', greeting: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ', greeting_sub: 'ਅੱਜ ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ?', hero_greeting: 'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਕਿਸਾਨ ', nav_home: 'ਘਰ', nav_equip: 'ਮਸ਼ੀਨ ਬੁੱਕ', nav_equip_short: 'ਮਸ਼ੀਨ', nav_labour: 'ਮਜ਼ਦੂਰ', nav_labour_short: 'ਮਜ਼ਦੂਰ', nav_results: 'ਨਤੀਜੇ', nav_bookings: 'ਮੇਰੀਆਂ ਬੁਕਿੰਗ', nav_bookings_short: 'ਬੁਕਿੰਗ', nav_owner: 'ਮਾਲਕ', nav_owner_short: 'ਮਾਲਕ', nav_lang: 'ਭਾਸ਼ਾ', voice_placeholder: '   ਬੋਲੋ ਜਾਂ ਟਾਈਪ ਕਰੋ...', voice_banner_title: 'ਆਵਾਜ਼ ਨਾਲ ਬੋਲੋ', voice_banner_sub: '"ਕੱਲ੍ਹ ਸਵੇਰੇ ਟ੍ਰੈਕਟਰ ਚਾਹੀਦਾ, 2 ਬਿੱਘੇ ਲਈ"', voice_fill_form: 'ਆਵਾਜ਼ ਨਾਲ ਫਾਰਮ ਭਰੋ', voice_fill_sub: 'ਬੋਲੋ ਅਤੇ ਫਾਰਮ ਭਰ ਜਾਵੇਗਾ', stat_owners: 'ਮਾਲਕ', stat_workers: 'ਮਜ਼ਦੂਰ', stat_done: 'ਮੁਕੰਮਲ', what_need: 'ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ?', qa_equip_title: 'ਮਸ਼ੀਨ ਬੁੱਕ', qa_equip_sub: 'ਟ੍ਰੈਕਟਰ, ਰੋਟਾਵੇਟਰ, ਸਪ੍ਰੇ', qa_labour_title: 'ਮਜ਼ਦੂਰ ਲੱਭੋ', qa_labour_sub: 'ਵਾਢੀ, ਬਿਜਾਈ, ਛਿੜਕਾਅ', qa_bookings_title: 'ਮੇਰੀਆਂ ਬੁਕਿੰਗ', qa_bookings_sub: 'ਬੇਨਤੀਆਂ ਟ੍ਰੈਕ', qa_owner_title: 'ਮਾਲਕ ਪੈਨਲ', qa_owner_sub: 'ਬੇਨਤੀਆਂ ਦੇਖੋ', recent_activity: 'ਹਾਲੀਆ ਗਤੀਵਿਧੀ', no_activity_title: 'ਕੋਈ ਗਤੀਵਿਧੀ ਨਹੀਂ', no_activity: 'ਮਸ਼ੀਨ ਜਾਂ ਮਜ਼ਦੂਰ ਬੁੱਕ ਕਰੋ', equip_sub: 'ਮਸ਼ੀਨ ਬੁੱਕ ਕਰੋ', lbl_equip_type: 'ਮਸ਼ੀਨ *', lbl_date: 'ਤਾਰੀਖ *', lbl_time: 'ਸਮਾਂ', lbl_area: 'ਖੇਤਰ', lbl_unit: 'ਇਕਾਈ', lbl_duration: 'ਸਮਾਂ', lbl_location: 'ਸਥਾਨ', days: 'ਦਿਨ', btn_search_owners: 'ਮਾਲਕ ਲੱਭੋ', labour_sub: 'ਮਜ਼ਦੂਰ ਲੱਭੋ', lbl_task: 'ਕੰਮ *', lbl_crop: 'ਫ਼ਸਲ', lbl_workers: 'ਮਜ਼ਦੂਰ *', lbl_budget: 'ਬਜਟ (₹)', btn_search_workers: 'ਮਜ਼ਦੂਰ ਲੱਭੋ', results_sub: 'ਨੇੜੇ ਦੇ ਮੇਲ', results_empty: 'ਮਸ਼ੀਨ ਜਾਂ ਮਜ਼ਦੂਰ ਲੱਭੋ।', bookings_sub: 'ਤੁਹਾਡੀਆਂ ਬੁਕਿੰਗ', f_all: 'ਸਾਰੇ', f_open: 'ਖੁੱਲੇ', f_confirmed: 'ਪੁਸ਼ਟੀ', f_completed: 'ਮੁਕੰਮਲ', no_bookings_title: 'ਬੁਕਿੰਗ ਨਹੀਂ', no_bookings: 'ਬੁੱਕ ਕਰੋ!', mark_complete: 'ਮੁਕੰਮਲ', mark_complete_sub: 'ਭੁਗਤਾਨ ਅਤੇ ਰੇਟਿੰਗ', lbl_amount_paid: 'ਭੁਗਤਾਨ (₹)', lbl_rating: 'ਰੇਟ ਕਰੋ ', btn_submit_complete: 'ਜਮ੍ਹਾਂ', btn_back_bookings: '← ਵਾਪਸ', owner_sub: 'ਕਿਸਾਨ ਬੇਨਤੀਆਂ', no_requests: 'ਕੋਈ ਬੇਨਤੀ ਨਹੀਂ।', submit_offer: 'ਪੇਸ਼ਕਸ਼', lbl_arrival: 'ਸਮਾਂ', lbl_your_rate: 'ਦਰ (₹)', btn_send_offer: 'ਪੇਸ਼ਕਸ਼ ਭੇਜੋ', btn_cancel: 'ਰੱਦ', voice_modal_title: 'ਵੌਇਸ', voice_modal_sub: 'ਟੈਪ ਕਰੋ ਜਾਂ ਟਾਈਪ', voice_tap: ' ਟੈਪ ਜਾਂ ਟਾਈਪ', voice_type_placeholder: "'ਟ੍ਰੈਕਟਰ 2 ਬਿੱਘਾ'", btn_close: 'ਬੰਦ' },
+      or: { sec_main: 'ମୁଖ୍ୟ ମେନୁ', sec_account: 'ଖାତା', guide_title: 'କିଷାନ ସାଥୀ କିପରି କାମ କରେ', guide_subtitle: 'ବ୍ୟବହାର ଓ କାର୍ଯ୍ୟପ୍ରଣାଳୀ ନିର୍ଦ୍ଦେଶିକା', gs1_title: '୧. କୁହନ୍ତୁ କିମ୍ବା ସେବା ବାଛନ୍ତୁ', gs1_desc: 'ସବୁଜ ମାଇକ୍ ଦବାଇ ନିଜ ଭାଷାରେ କୁହନ୍ତୁ କିମ୍ବା ତଳ ବିକଳ୍ପରୁ ବାଛନ୍ତୁ।', gs2_title: '୨. ନିକଟସ୍ଥ ମାଲିକ ଓ ଶ୍ରମିକ', gs2_desc: 'GPS ମାଧ୍ୟମରେ ଆପଣଙ୍କ ପାଖରେ ଥିବା ଟ୍ରାକ୍ଟର ମାଲିକ ଏବଂ ଶ୍ରମିକମାନଙ୍କୁ ସଂଯୋଗ କରେ।', gs3_title: '୩. ସିଧାସଳଖ ଓ ସ୍ୱଚ୍ଛ ଦର', gs3_desc: 'ମାଲିକମାନେ ସିଧାସଳଖ ପହଞ୍ଚିବା ସମୟ ଓ ବିଘା ପ୍ରତି ଦର ପଠାନ୍ତି। କୌଣସି ଦଲାଲ ନାହାନ୍ତି।', gs4_title: '୪. ନିଶ୍ଚିତ କରନ୍ତୁ ଏବଂ ଟ୍ରାକ୍ କରନ୍ତୁ', gs4_desc: 'ଗୋଟିଏ ଟ୍ୟାପରେ ନିଶ୍ଚିତ କରନ୍ତୁ, ବୁକିଂ ଟ୍ରାକ୍ କରନ୍ତୁ ଏବଂ କାମ ପରେ ରେଟିଂ ଦିଅନ୍ତୁ।', guide_voice_tips: 'ଭଏସରେ କହି ଦେଖନ୍ତୁ', guide_chip1: '"କାଲି ଟ୍ରାକ୍ଟର ଦରକାର ୨ ବିଘା"', guide_chip2: '"ଅମଳ ପାଇଁ କାଲି ୪ ଜଣ ଶ୍ରମିକ"', guide_chip3: '"ନିକଟ ରୋଟାଭେଟର ଦର"', guide_query1: 'କାଲି ଟ୍ରାକ୍ଟର ଦରକାର ୨ ବିଘା', guide_query2: 'ଅମଳ ପାଇଁ କାଲି ୪ ଜଣ ଶ୍ରମିକ', guide_query3: 'ନିକଟ ରୋଟାଭେଟର ଦର', guide_badge_langs: '୧୩ଟି ଭାରତୀୟ ଭାଷା', guide_badge_free: '୧୦୦% ସିଧାସଳଖ ଓ ମାଗଣା', greeting: 'ନମସ୍କାର ', greeting_sub: 'ଆଜି ଆପଣଙ୍କୁ କ\'ଣ ଦରକାର?', hero_greeting: 'ନମସ୍କାର, କୃଷକ ', nav_home: 'ହୋମ', nav_equip: 'ଯନ୍ତ୍ର ବୁକ', nav_equip_short: 'ଯନ୍ତ୍ର', nav_labour: 'ଶ୍ରମିକ', nav_labour_short: 'ଶ୍ରମିକ', nav_results: 'ଫଳାଫଳ', nav_bookings: 'ମୋ ବୁକିଙ୍ଗ', nav_bookings_short: 'ବୁକିଙ୍ଗ', nav_owner: 'ମାଲିକ', nav_owner_short: 'ମାଲିକ', nav_lang: 'ଭାଷା', voice_placeholder: '   କୁହ ବା ଟାଇପ...', voice_banner_title: 'ଆବାଜ ଦ୍ୱାରା କୁହନ୍ତୁ', voice_banner_sub: '"କାଲି ସକାଳେ ଟ୍ରାକ୍ଟର ଦରକାର, ୨ ବିଘା ପାଇଁ"', voice_fill_form: 'ଆବାଜ ଦ୍ୱାରା ଫର୍ମ', voice_fill_sub: 'କୁହ ଏବଂ ଫର୍ମ ଭରି ଯିବ', stat_owners: 'ମାଲିକ', stat_workers: 'ଶ୍ରମିକ', stat_done: 'ସମ୍ପନ୍ନ', what_need: 'ଆପଣଙ୍କୁ କ\'ଣ ଦରକାର?', qa_equip_title: 'ଯନ୍ତ୍ର ବୁକ', qa_equip_sub: 'ଟ୍ରାକ୍ଟର', qa_labour_title: 'ଶ୍ରମିକ', qa_labour_sub: 'ଅମଳ, ବୁଣ', qa_bookings_title: 'ମୋ ବୁକିଙ୍ଗ', qa_bookings_sub: 'ଟ୍ରାକ', qa_owner_title: 'ମାଲିକ', qa_owner_sub: 'ଅନୁରୋଧ', recent_activity: 'ଗତିବିଧି', no_activity_title: 'ଗତିବିଧି ନାହିଁ', no_activity: 'ଯନ୍ତ୍ର ବା ଶ୍ରମିକ ବୁକ', equip_sub: 'ଯନ୍ତ୍ର ବୁକ', lbl_equip_type: 'ଯନ୍ତ୍ର *', lbl_date: 'ତାରିଖ *', lbl_time: 'ସମୟ', lbl_area: 'କ୍ଷେତ୍ର', lbl_unit: 'ଏକକ', lbl_duration: 'ଅବଧି', lbl_location: 'ସ୍ଥାନ', days: 'ଦିନ', btn_search_owners: 'ମାଲିକ ଖୋଜ', labour_sub: 'ଶ୍ରମିକ ଖୋଜ', lbl_task: 'କାମ *', lbl_crop: 'ଫସଲ', lbl_workers: 'ଶ୍ରମିକ *', lbl_budget: 'ବଜେଟ (₹)', btn_search_workers: 'ଶ୍ରମିକ ଖୋଜ', results_sub: 'ନିକଟ ମ୍ୟାଚ', results_empty: 'ଯନ୍ତ୍ର ବା ଶ୍ରମିକ ଖୋଜ।', bookings_sub: 'ବୁକିଙ୍ଗ', f_all: 'ସମସ୍ତ', f_open: 'ଖୋଲା', f_confirmed: 'ନିଶ୍ଚିତ', f_completed: 'ସମ୍ପନ୍ନ', no_bookings_title: 'ବୁକିଙ୍ଗ ନଥ', no_bookings: 'ବୁକ ଦେ!', mark_complete: 'ସମ୍ପନ୍ନ', mark_complete_sub: 'ଦେୟ ଏବଂ ରେଟ', lbl_amount_paid: 'ଦେୟ (₹)', lbl_rating: 'ରେଟିଂ ଦିଅନ୍ତୁ', btn_submit_complete: 'ଦାଖଲ', btn_back_bookings: '← ଫେର', owner_sub: 'ଅନୁରୋଧ', no_requests: 'ଅନୁରୋଧ ନାହିଁ।', submit_offer: 'ଅଫର', lbl_arrival: 'ସମୟ', lbl_your_rate: 'ଦର (₹)', btn_send_offer: 'ଅଫର ପଠାଅ', btn_cancel: 'ରଦ୍ଦ', voice_modal_title: 'ଆବାଜ', voice_modal_sub: 'ଟ୍ୟାପ ବା ଟାଇପ', voice_tap: ' ଟ୍ୟାପ ବା ଟାଇପ', voice_type_placeholder: "'ଟ୍ରାକ୍ଟର 2 ବିଘା'", btn_close: 'ବନ୍ଦ' },
+      as: { sec_main: 'মুখ্য মেনু', sec_account: 'একাউণ্ট', guide_title: 'কিষাণসাথী কেনেকৈ কাম কৰে', guide_subtitle: 'ব্যৱহাৰ আৰু প্ৰক্ৰিয়া নিৰ্দেশিকা', gs1_title: '১. কওক বা সেৱা বাছক', gs1_desc: 'সেউজীয়া মাইকত টিপি আপোনাৰ ভাষাত কওক বা তলৰ বিকল্পবোৰৰ পৰা বাছক।', gs2_title: '২. ওচৰৰ মালিক আৰু শ্ৰমিক', gs2_desc: 'GPS ৰ জৰিয়তে আপোনাৰ ওচৰৰ নিৰ্ভৰযোগ্য ট্ৰেক্টৰ মালিক আৰু শ্ৰমিক বিচাৰি পোৱা যায়।', gs3_title: '৩. পোনপটীয়া আৰু স্বচ্ছ দৰ', gs3_desc: 'মালিকসকলে পোনপটীয়াকৈ সময় আৰু বিঘা প্ৰতি দৰ পঠিয়ায়। কোনো দালাল নাই।', gs4_title: '৪. নিশ্চিত আৰু ট্ৰেক কৰক', gs4_desc: 'এটা টিপাতে বুকিং নিশ্চিত কৰক, ট্ৰেক কৰক আৰু কামৰ পিছত ৰেটিং দিয়ক।', guide_voice_tips: 'কৈ চাওক (উদাহৰণ)', guide_chip1: '"কাইলৈ ট্ৰেক্টৰ লাগে ২ বিঘা"', guide_chip2: '"ধান কাটিবলৈ কাইলৈ ৪ জন শ্ৰমিক"', guide_chip3: '"ৰোটাভেটৰ ওচৰৰ দৰ"', guide_query1: 'কাইলৈ ট্ৰেক্টৰ লাগে ২ বিঘা', guide_query2: 'ধান কাটিবলৈ কাইলৈ ৪ জন শ্ৰমিক', guide_query3: 'ৰোটাভেটৰ ওচৰৰ দৰ', guide_badge_langs: '১৩ টা ভাৰতীয় ভাষা', guide_badge_free: '১০০% পোনপটীয়া আৰু বিনামূলীয়া', greeting: 'নমস্কাৰ ', greeting_sub: 'আজি আপোনাৰ কি লাগে?', hero_greeting: 'নমস্কাৰ, কৃষক ', nav_home: 'হোম', nav_equip: 'সঁজুলি বুক', nav_equip_short: 'সঁজুলি', nav_labour: 'শ্ৰমিক', nav_labour_short: 'শ্ৰমিক', nav_results: 'ফলাফল', nav_bookings: 'মোৰ বুকিং', nav_bookings_short: 'বুকিং', nav_owner: 'মালিক', nav_owner_short: 'মালিক', nav_lang: 'ভাষা', voice_placeholder: '   কওক বা টাইপ কৰক...', voice_banner_title: 'মাতেৰে কওক', voice_banner_sub: '"কাইলৈ পুৱা ট্ৰেক্টৰ লাগে, ২ বিঘাৰ বাবে"', voice_fill_form: 'মাতেৰে ফৰ্ম পূৰণ', voice_fill_sub: 'কওক আৰু ফৰ্ম পূৰ হ\'ব', stat_owners: 'মালিক', stat_workers: 'শ্ৰমিক', stat_done: 'সম্পন্ন', what_need: 'আপোনাৰ কি লাগে?', qa_equip_title: 'সঁজুলি বুক', qa_equip_sub: 'ট্ৰেক্টৰ', qa_labour_title: 'শ্ৰমিক', qa_labour_sub: 'চপোৱা, সিঁচা', qa_bookings_title: 'মোৰ বুকিং', qa_bookings_sub: 'ট্ৰেক', qa_owner_title: 'মালিক', qa_owner_sub: 'অনুৰোধ', recent_activity: 'শেহতীয়া', no_activity_title: 'কাৰ্যকলাপ নাই', no_activity: 'সঁজুলি বা শ্ৰমিক বুক কৰক', equip_sub: 'সঁজুলি বুক', lbl_equip_type: 'সঁজুলি *', lbl_date: 'তাৰিখ *', lbl_time: 'সময়', lbl_area: 'এলেকা', lbl_unit: 'একক', lbl_duration: 'সময়', lbl_location: 'স্থান', days: 'দিন', btn_search_owners: 'মালিক বিচাৰক', labour_sub: 'শ্ৰমিক বিচাৰক', lbl_task: 'কাম *', lbl_crop: 'শস্য', lbl_workers: 'শ্ৰমিক *', lbl_budget: 'বাজেট (₹)', btn_search_workers: 'শ্ৰমিক বিচাৰক', results_sub: 'নিকটস্থ মিল', results_empty: 'সঁজুলি বা শ্ৰমিক বিচাৰক।', bookings_sub: 'বুকিং', f_all: 'সকলো', f_open: 'খোলা', f_confirmed: 'নিশ্চিত', f_completed: 'সম্পন্ন', no_bookings_title: 'বুকিং নাই', no_bookings: 'বুক কৰক!', mark_complete: 'সম্পন্ন', mark_complete_sub: 'পেমেণ্ট আৰু ৰেটিং', lbl_amount_paid: 'পেমেণ্ট (₹)', lbl_rating: 'ৰেট ', btn_submit_complete: 'জমা', btn_back_bookings: '← উভতক', owner_sub: 'অনুৰোধ', no_requests: 'অনুৰোধ নাই।', submit_offer: 'অফাৰ', lbl_arrival: 'সময়', lbl_your_rate: 'হাৰ (₹)', btn_send_offer: 'অফাৰ পঠাওক', btn_cancel: 'বাতিল', voice_modal_title: 'ভয়েচ', voice_modal_sub: 'টেপ বা টাইপ', voice_tap: ' টেপ বা টাইপ', voice_type_placeholder: "'ট্ৰেক্টৰ 2 বিঘা'", btn_close: 'বন্ধ' },
+      ur: { sec_main: 'مرکزی مینو', sec_account: 'اکاؤنٹ', guide_title: 'کسان ساتھی کیسے کام کرتا ہے', guide_subtitle: 'استعمال اور طریقہ کار گائیڈ', gs1_title: '1. بولیں یا سروس منتخب کریں', gs1_desc: 'سبز مائک دبا کر اپنی زبان میں بولیں یا نیچے دیے گئے آپشنز میں سے چنیں۔', gs2_title: '2. قریبی ٹریکٹر مالکان اور مزدور', gs2_desc: 'جی پی ایس کے ذریعے آپ کے قریب تصدیق شدہ ٹریکٹر مالکان اور مزدور ملتے ہیں۔', gs3_title: '3. براہ راست اور شفاف ریٹس', gs3_desc: 'مالکان براہ راست وقت اور فی بیگھہ ریٹ بھیجتے ہیں۔ کوئی درمیانی آدمی نہیں۔', gs4_title: '4. تصدیق کریں اور ٹریک کریں', gs4_desc: 'ایک ٹیپ میں بکنگ کنفرم کریں، ٹریک کریں اور کام مکمل ہونے پر ریٹنگ دیں۔', guide_voice_tips: 'بول کر دیکھیں (مثالیں)', guide_chip1: '"کل ٹریکٹر چاہیے ۲ بیگھہ کے لیے"', guide_chip2: '"کٹائی کے لیے ۴ مزدور کل"', guide_chip3: '"روٹاویٹر قریبی ریٹ"', guide_query1: 'کل ٹریکٹر چاہیے ۲ بیگھہ کے لیے', guide_query2: 'کٹائی کے لیے ۴ مزدور کل', guide_query3: 'روٹاویٹر قریبی ریٹ', guide_badge_langs: '۱۳ ہندوستانی زبانیں', guide_badge_free: '۱۰۰٪ براہ راست اور مفت', greeting: 'السلام علیکم ', greeting_sub: 'آج آپ کو کیا چاہیے؟', hero_greeting: 'السلام علیکم، کسان ', nav_home: 'ہوم', nav_equip: 'آلہ بک کریں', nav_equip_short: 'آلہ', nav_labour: 'مزدور', nav_labour_short: 'مزدور', nav_results: 'نتائج', nav_bookings: 'میری بکنگ', nav_bookings_short: 'بکنگ', nav_owner: 'مالک', nav_owner_short: 'مالک', nav_lang: 'زبان', voice_placeholder: '   بولیں یا ٹائپ کریں...', voice_banner_title: 'آواز سے بولیں', voice_banner_sub: '"کل صبح ٹریکٹر چاہیے، ۲ بیگھہ کے لیے"', voice_fill_form: 'آواز سے فارم بھریں', voice_fill_sub: 'بولیں اور فارم خود بھر جائے گا', stat_owners: 'مالکان', stat_workers: 'مزدور', stat_done: 'مکمل', what_need: 'آپ کو کیا چاہیے؟', qa_equip_title: 'آلہ بک کریں', qa_equip_sub: 'ٹریکٹر، روٹاویٹر، اسپریئر', qa_labour_title: 'مزدور تلاش کریں', qa_labour_sub: 'کٹائی، بوائی، اسپرے', qa_bookings_title: 'میری بکنگ', qa_bookings_sub: 'درخواستیں ٹریک کریں', qa_owner_title: 'مالک پینل', qa_owner_sub: 'درخواستیں دیکھیں', recent_activity: 'حالیہ سرگرمی', no_activity_title: 'کوئی سرگرمی نہیں', no_activity: 'آلہ یا مزدور بک کریں', equip_sub: 'آلہ بک کریں', lbl_equip_type: 'آلے کی قسم *', lbl_date: 'تاریخ *', lbl_time: 'وقت', lbl_area: 'رقبہ', lbl_unit: 'اکائی', lbl_duration: 'مدت', lbl_location: 'مقام', days: 'دن', btn_search_owners: 'مالکان تلاش کریں', labour_sub: 'مزدور تلاش کریں', lbl_task: 'کام کی قسم *', lbl_crop: 'فصل', lbl_workers: 'مزدور *', lbl_budget: 'بجٹ (₹)', btn_search_workers: 'مزدور تلاش کریں', results_sub: 'قریبی میلان', results_empty: 'آلہ یا مزدور تلاش کریں۔', bookings_sub: 'آپ کی بکنگ', f_all: 'سب', f_open: 'کھلے', f_confirmed: 'تصدیق شدہ', f_completed: 'مکمل', no_bookings_title: 'کوئی بکنگ نہیں', no_bookings: 'بک کریں!', mark_complete: 'مکمل کریں', mark_complete_sub: 'ادائیگی اور ریٹنگ', lbl_amount_paid: 'ادائیگی (₹)', lbl_rating: 'ریٹ کریں ', btn_submit_complete: 'جمع کریں', btn_back_bookings: '← واپس', owner_sub: 'کسان درخواستیں', no_requests: 'کوئی درخواست نہیں۔', submit_offer: 'پیشکش', lbl_arrival: 'وقت', lbl_your_rate: 'شرح (₹)', btn_send_offer: 'پیشکش بھیجیں', btn_cancel: 'منسوخ', voice_modal_title: 'وائس', voice_modal_sub: 'ٹیپ کریں یا ٹائپ', voice_tap: ' ٹیپ یا ٹائپ', voice_type_placeholder: "'ٹریکٹر 2 بیگھا'", btn_close: 'بند کریں' }
+    };
+    function getStr(lang, key) { return (STRINGS[lang] && STRINGS[lang][key]) || (STRINGS.en && STRINGS.en[key]) || (STRINGS.hi && STRINGS.hi[key]) || key; }
+    function applyStrings(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = getStr(lang, el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+        el.placeholder = getStr(lang, el.getAttribute('data-i18n-ph'));
+      });
+      document.documentElement.lang = lang;
+    }
+
+    /* ═══════ STATE ═══════ */
+    const APP = {
+      lang: 'hi', bcp: 'hi-IN', role: 'farmer', userId: 'farmer_01',
+      sid: (crypto?.randomUUID?.() || Math.random().toString(36).slice(2)),
+      requests: [], booking: null, selReqId: null, rating: 0,
+      stepVals: { 'eq-dur': 1, 'lb-count': 2, 'lb-dur': 1 },
+    };
+
+    /* ═══════ PAGE TRANSITION ═══════ */
+    function goApp() {
+      document.getElementById('pg-lang').style.display = 'none';
+      document.getElementById('pg-app').style.display = 'flex';
+      const tmr = new Date(); tmr.setDate(tmr.getDate() + 1);
+      const ds = tmr.toISOString().split('T')[0];
+      document.getElementById('eq-date').value = ds;
+      document.getElementById('lb-date').value = ds;
+      detectGPS(); loadMetrics();
+      applyStrings(APP.lang);
+      document.getElementById('lang-chip').innerHTML = getIcon('globe', 13) + ' ' + APP.lang.toUpperCase();
+    }
+    function goLang() {
+      document.getElementById('pg-app').style.display = 'none';
+      document.getElementById('pg-lang').style.display = 'flex';
+      document.querySelectorAll('.lc').forEach(x => x.classList.remove('sel'));
+      const cur = document.querySelector(`.lc[data-lang="${APP.lang}"]`);
+      if (cur) { cur.classList.add('sel'); selLang = APP.lang; selBcp = APP.bcp; document.getElementById('btn-cont').textContent = cur.dataset.cont; }
+    }
+
+    /* ═══════ SCREENS ═══════ */
+    function goScreen(id, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+      const el = document.getElementById(id); if (el) el.classList.add('on');
+      document.querySelectorAll('.sni-item').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      else { const m = document.querySelector(`.sni-item[data-screen="${id}"]`); if (m) m.classList.add('active'); }
+      if (id === 'sc-mybookings') loadMyBookings();
+      if (id === 'sc-owner') loadOwnerRequests();
+      document.getElementById('screens-wrap').scrollTo(0, 0);
+    }
+    function setTab(id) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      const el = document.getElementById(id); if (el) el.classList.add('active');
+    }
+
+    /* ═══════ LANGUAGE ═══════ */
+    let selLang = 'hi', selBcp = 'hi-IN';
+    document.querySelectorAll('.lc').forEach(c => {
+      c.addEventListener('click', () => {
+        document.querySelectorAll('.lc').forEach(x => x.classList.remove('sel'));
+        c.classList.add('sel');
+        selLang = c.dataset.lang; selBcp = c.dataset.bcp;
+        document.getElementById('btn-cont').textContent = c.dataset.cont;
+      });
+    });
+    document.getElementById('btn-cont').addEventListener('click', () => {
+      APP.lang = selLang; APP.bcp = selBcp;
+      try { localStorage.setItem('ks_lang', selLang); } catch { }
+      goApp();
+    });
+
+    /* ═══════ CHIPS ═══════ */
+    function toggleChip(btn, groupId) {
+      const isMulti = groupId === 'eq-chips';
+      if (!isMulti) document.querySelectorAll(`#${groupId} .chip`).forEach(c => c.classList.remove('sel'));
+      btn.classList.toggle('sel');
+    }
+    function getChipVals(groupId) { return [...document.querySelectorAll(`#${groupId} .chip.sel`)].map(c => c.dataset.val).filter(Boolean) }
+    function setChips(groupId, vals) { document.querySelectorAll(`#${groupId} .chip`).forEach(c => { c.classList.toggle('sel', vals.includes(c.dataset.val)); }) }
+
+    /* ═══════ STEPPER ═══════ */
+    function stepVal(id, delta, min = 1, max = 99) {
+      const nv = Math.max(min, Math.min(max, (APP.stepVals[id] || 1) + delta));
+      APP.stepVals[id] = nv; document.getElementById(id).textContent = nv;
+    }
+
+    /* ═══════ GPS ═══════ */
+    let gpsLat = 27.18, gpsLon = 82.95;
+    function detectGPS() {
+      const lbl = document.getElementById('gps-label');
+      if (!navigator.geolocation) { lbl.textContent = 'Default location'; return; }
+      navigator.geolocation.getCurrentPosition(
+        p => { gpsLat = p.coords.latitude; gpsLon = p.coords.longitude; lbl.textContent = `${gpsLat.toFixed(2)}°N, ${gpsLon.toFixed(2)}°E`; },
+        () => { lbl.textContent = 'Ayodhya, UP (default)'; }
+      );
+    }
+
+    /* ═══════ TOAST ═══════ */
+    function showToast(msg, ms = 2800) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), ms);
+    }
+
+    /* ═══════ API ═══════ */
+    async function api(path, method = 'GET', body = null) {
+      const opts = { method, headers: { 'Content-Type': 'application/json' } };
+      if (body) opts.body = JSON.stringify(body);
+      const r = await fetch(path, opts);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }
+
+    /* ═══════ SUBMIT EQUIPMENT ═══════ */
+    async function submitEquipmentReq() {
+      const eqs = getChipVals('eq-chips');
+      const date = document.getElementById('eq-date').value;
+      if (!eqs.length) { showToast(' Please select an equipment type'); return; }
+      if (!date) { showToast(' Please pick a date'); return; }
+      const extracted = {
+        req_type: 'equipment', equipment_types: eqs, labour_count: null, task: null, crop: null,
+        date, time_slot: document.getElementById('eq-time').value,
+        area_value: parseFloat(document.getElementById('eq-area').value) || 2,
+        area_unit: document.getElementById('eq-unit').value,
+        duration: APP.stepVals['eq-dur'] || 1,
+        location: document.getElementById('eq-loc').value || '', language: APP.lang
+      };
+      await searchAndShow(extracted);
+    }
+
+    /* ═══════ SUBMIT LABOUR ═══════ */
+    async function submitLabourReq() {
+      const tasks = getChipVals('task-chips');
+      const date = document.getElementById('lb-date').value;
+      if (!tasks.length) { showToast(' Please select a task type'); return; }
+      if (!date) { showToast(' Please pick a date'); return; }
+      const extracted = {
+        req_type: 'labour', equipment_types: [], labour_count: APP.stepVals['lb-count'] || 2,
+        task: tasks[0], crop: (getChipVals('crop-chips')[0] || null),
+        date, time_slot: 'morning', area_value: null, area_unit: 'bigha',
+        duration: APP.stepVals['lb-dur'] || 1, location: '', language: APP.lang
+      };
+      await searchAndShow(extracted);
+    }
+
+    /* ═══════ SEARCH ═══════ */
+    async function searchAndShow(extracted) {
+      goScreen('sc-results'); setTab('tab-equip');
+      const typeIcon = extracted.req_type === 'equipment' ? getIcon('tractor', 18) : getIcon('worker', 18);
+      document.getElementById('results-title').innerHTML = `${typeIcon} ${extracted.req_type === 'equipment' ? 'Equipment' : 'Labour'} Results`;
+      document.getElementById('results-list').innerHTML = `<div class="empty-state"><div class="es-icon" style="animation:spin 1s linear infinite;display:flex;justify-content:center">${getIcon('search', 36)}</div><h3>Searching…</h3><p>Finding matches near you</p></div>`;
+      try {
+        const res = await api('/api/request/create', 'POST', { farmer_id: APP.userId, extracted, lat: gpsLat, lon: gpsLon });
+        APP.currentReqId = res.request_id; APP.currentExtracted = extracted;
+        document.getElementById('results-sub').textContent = `${res.matches_found} match${res.matches_found !== 1 ? 'es' : ''} within ${res.radius_km || 10} km`;
+        addActivity(extracted, res.request_id, 'open'); loadMyBookings();
+        if (!res.matches.length) {
+          document.getElementById('results-list').innerHTML = `<div class="empty-state"><div class="es-icon">${getIcon('search', 36)}</div><h3>No matches found</h3><p>No results within 10 km. Try again later.</p></div>`;
+          return;
+        }
+        renderResults(res.matches, extracted);
+      } catch (e) {
+        document.getElementById('results-list').innerHTML = `<div class="empty-state"><div class="es-icon">${getIcon('inbox', 36)}</div><h3>Connection error</h3><p>Could not reach server. Check your connection.</p></div>`;
+      }
+    }
+
+    /* ═══════ RENDER RESULTS ═══════ */
+    function renderResults(matches, extracted) {
+      const area = extracted.area_value || 1;
+      const list = document.getElementById('results-list'); list.innerHTML = '';
+      matches.forEach(m => {
+        const rate = m.daily_rate || 1200, total = Math.round(rate * area);
+        const name = m.name || 'Owner', dist = m.distance_km || '—', village = m.village || 'Nearby';
+        const eqType = m.type || extracted.task || 'worker';
+        const stars = `4.${Math.floor(Math.random() * 5)}`;
+        const jobs = Math.floor(Math.random() * 50) + 10;
+        const card = document.createElement('div');
+        card.className = 'result-card';
+        card.innerHTML = `
+      <div class="rc-top">
+        <div class="rc-avatar">${extracted.req_type === 'equipment' ? getIcon('tractor', 22) : getIcon('worker', 22)}</div>
+        <div class="rc-info">
+          <div class="rc-name">${name}</div>
+          <div class="rc-dist" style="display:flex;align-items:center;gap:4px">${getIcon('mapPin', 13)} ${village} &nbsp;·&nbsp; ${dist} km away</div>
+        </div>
+        <div class="rc-price-col">
+          <div class="rc-price">₹${rate}</div>
+          <div class="rc-price-unit">per ${extracted.req_type === 'labour' ? 'day' : 'bigha'}</div>
+          ${area > 1 ? `<div class="rc-total">≈ ₹${total} total</div>` : ''}
+        </div>
+      </div>
+      <div class="rc-tags">
+        <span class="rc-tag" style="display:inline-flex;align-items:center;gap:4px">${getIcon('star', 13)} ${stars}</span>
+        <span class="rc-tag" style="display:inline-flex;align-items:center;gap:4px">${getIcon('check', 13)} ${jobs} jobs</span>
+        <span class="rc-tag" style="display:inline-flex;align-items:center;gap:4px">${getIcon('tractor', 13)} ${eqType}</span>
+        <span class="rc-tag" style="display:inline-flex;align-items:center;gap:4px">${getIcon('calendar', 13)} Available</span>
+      </div>
+      <div class="rc-actions">
+        <button class="btn-sm g" style="flex:1;padding:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px" onclick='bookNow(${JSON.stringify({ name, rate, total, dist, type: eqType, responder_id: m.owner_id || m.lead_id || "owner_01" })})'>${getIcon('check', 14)} Book Now</button>
+        <button class="btn-sm outline" style="flex:1;padding:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px" onclick='callOwner("${name}")'>${getIcon('phone', 14)} Call</button>
+      </div>`;
+        list.appendChild(card);
+      });
+    }
+
+    /* ═══════ BOOK NOW ═══════ */
+    async function bookNow(matchData) {
+      if (!confirm(`Book ${matchData.name} at ₹${matchData.rate}/unit?\nTotal ≈ ₹${matchData.total}`)) return;
+      try {
+        const offerRes = await api('/api/offer/submit', 'POST', { request_id: APP.currentReqId, responder_id: matchData.responder_id || 'owner_01', proposed_time: 'subah 7 baje', rate: matchData.rate, rate_unit: 'bigha' });
+        await api('/api/offer/respond', 'POST', { offer_id: offerRes.offer_id, farmer_id: APP.userId, response: 'accept' });
+        APP.booking = { id: offerRes.offer_id, ...matchData };
+        showToast(`Booking Confirmed! ${matchData.name} · ₹${matchData.total}`);
+        loadMyBookings(); goScreen('sc-mybookings'); setTab('tab-bookings');
+      } catch { showToast('Booking saved. Will confirm when connected.'); }
+    }
+    function callOwner(name) { showToast(`Calling ${name}… (connects via dialer in production)`); }
+
+    /* ═══════ ACTIVITY ═══════ */
+    const activityLog = [];
+    function addActivity(extracted, reqId, status) {
+      activityLog.unshift({ extracted, reqId, status, time: new Date() });
+      renderActivity();
+    }
+    function renderActivity() {
+      const feed = document.getElementById('activity-feed');
+      if (!activityLog.length) {
+        feed.innerHTML = `<div class="empty-state" style="padding:32px 20px"><div class="es-icon">${getIcon('inbox', 36)}</div><h3>${getStr(APP.lang, 'no_activity_title')}</h3><p>${getStr(APP.lang, 'no_activity')}</p></div>`;
+        return;
+      }
+      feed.innerHTML = activityLog.slice(0, 5).map(a => {
+        const eq = a.extracted.req_type === 'equipment' ? (a.extracted.equipment_types || []).join(' + ') : `${a.extracted.labour_count} workers`;
+        const mins = Math.round((Date.now() - a.time) / 60000);
+        const isEq = a.extracted.req_type === 'equipment';
+        return `<div class="activity-item">
+      <div class="act-dot ${isEq ? 'eq' : 'lb'}">${isEq ? getIcon('tractor', 18) : getIcon('worker', 18)}</div>
+      <div class="act-info">
+        <div class="act-title">${eq} · ${a.extracted.date}</div>
+        <div class="act-sub"><span class="badge badge-${a.status}">${a.status}</span></div>
+      </div>
+      <div class="act-time">${mins < 1 ? 'just now' : mins + 'm ago'}</div>
+    </div>`;
+      }).join('');
+    }
+
+    /* ═══════ BOOKINGS ═══════ */
+    let allBookings = [];
+    async function loadMyBookings() {
+      try { const res = await api(`/api/requests?farmer_id=${APP.userId}`); allBookings = res.requests || []; renderBookings(allBookings); }
+      catch { renderBookings(activityLog.map(a => ({ id: a.reqId, equipment_types: JSON.stringify(a.extracted.equipment_types || []), date: a.extracted.date, status: a.status, area_value: a.extracted.area_value, area_unit: a.extracted.area_unit, req_type: a.extracted.req_type, labour_count: a.extracted.labour_count }))); }
+    }
+    function filterBookings(status) {
+      ['all', 'open', 'confirmed', 'completed'].forEach(s => {
+        const el = document.getElementById('f-' + s);
+        if (el) el.className = 'btn-sm ' + (s === status ? 'g' : 'outline');
+      });
+      renderBookings(status === 'all' ? allBookings : allBookings.filter(b => b.status === status));
+    }
+    function renderBookings(list) {
+      const c = document.getElementById('bookings-list');
+      if (!list.length) { c.innerHTML = `<div class="empty-state"><div class="es-icon">${getIcon('inbox', 36)}</div><h3>${getStr(APP.lang, 'no_bookings_title')}</h3><p>${getStr(APP.lang, 'no_bookings')}</p></div>`; return; }
+      c.innerHTML = list.map(b => {
+        const eqs = JSON.parse(b.equipment_types || '[]');
+        const label = b.req_type === 'labour' ? `${b.labour_count} workers` : (eqs.join(' + ') || 'Equipment');
+        const isEq = b.req_type === 'equipment';
+        const sc = { open: 'badge-open', confirmed: 'badge-confirmed', completed: 'badge-completed' }[b.status] || 'badge-open';
+        return `<div class="booking-card">
+      <div class="bc-left">
+        <div class="bc-icon ${isEq ? 'eq' : 'lb'}">${isEq ? getIcon('tractor', 20) : getIcon('worker', 20)}</div>
+        <div class="bc-info">
+          <div class="bc-title">${label}</div>
+          <div class="bc-meta" style="display:flex;align-items:center;gap:4px">${getIcon('calendar', 12)} ${b.date || '—'}${b.area_value ? ` · ${b.area_value} ${b.area_unit}` : ''} &nbsp;·&nbsp; <span class="badge ${sc}">${b.status}</span></div>
+        </div>
+      </div>
+      <div class="bc-actions">
+        ${b.status === 'confirmed' ? `<button class="btn-sm g" style="display:inline-flex;align-items:center;gap:4px" onclick="startComplete('${b.id}')">${getIcon('check', 13)} Mark Done</button>` : ''}
+        ${b.status === 'open' ? `<button class="btn-sm outline" onclick="goScreen('sc-results')">View Offers</button>` : ''}
+        ${b.status === 'completed' ? `<span class="muted-sm" style="display:inline-flex;align-items:center;gap:4px">${getIcon('star', 13)} ${b.rating || '—'} · ₹${b.payment_amount || '—'}</span>` : ''}
+      </div>
+    </div>`;
+      }).join('');
+    }
+    function startComplete(id) { APP.completingId = id; goScreen('sc-complete'); setTab('tab-bookings'); }
+
+    /* ═══════ MARK COMPLETE ═══════ */
+    function setRating(v) { APP.rating = v; document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('on', i < v)); }
+    async function submitComplete() {
+      const amt = parseFloat(document.getElementById('pay-inp').value) || 0;
+      if (!amt) { showToast(' Please enter payment amount'); return; }
+      if (!APP.rating) { showToast(' Please give a rating'); return; }
+      try {
+        if (APP.completingId && !APP.completingId.startsWith('off_'))
+          await api('/api/booking/complete', 'POST', { booking_id: APP.completingId, payment_amount: amt, rating: APP.rating });
+        showToast(` Complete! ₹${amt} ·  ${APP.rating} stars`);
+        loadMyBookings(); goScreen('sc-mybookings');
+      } catch { showToast('Saved locally.'); goScreen('sc-mybookings'); }
+    }
+
+    /* ═══════ OWNER PANEL ═══════ */
+    async function loadOwnerRequests() {
+      const c = document.getElementById('owner-req-list');
+      c.innerHTML = `<div class="empty-state" style="padding:32px"><div style="animation:spin 1s linear infinite;display:flex;justify-content:center">${getIcon('search', 28)}</div><p class="muted-sm" style="margin-top:8px">Loading…</p></div>`;
+      try {
+        const res = await api('/api/requests?status=open');
+        const reqs = res.requests || [];
+        if (!reqs.length) { c.innerHTML = `<div class="empty-state"><div class="es-icon">${getIcon('inbox', 36)}</div><h3>No requests</h3><p>${getStr(APP.lang, 'no_requests')}</p></div>`; return; }
+        c.innerHTML = reqs.map(r => {
+          const eqs = JSON.parse(r.equipment_types || '[]');
+          const label = r.req_type === 'labour' ? `${r.labour_count} workers` : (eqs.join(' + ') || 'Equipment');
+          return `<div class="result-card">
+        <div class="rc-top">
+          <div class="rc-avatar">${r.req_type === 'equipment' ? getIcon('tractor', 22) : getIcon('worker', 22)}</div>
+          <div class="rc-info">
+            <div class="rc-name">${label}</div>
+            <div class="rc-dist" style="display:flex;align-items:center;gap:4px">${getIcon('calendar', 12)} ${r.date} &nbsp;·&nbsp; ${r.time_slot || 'any time'}</div>
+          </div>
+          ${r.area_value ? `<div class="rc-price-col"><div class="rc-price">${r.area_value}</div><div class="rc-price-unit">${r.area_unit}</div></div>` : ''}
+        </div>
+        <div class="rc-actions">
+          <button class="btn-sm g" style="flex:1;padding:10px;display:inline-flex;align-items:center;justify-content:center;gap:6px" onclick="openOwnerForm('${r.id}')">${getIcon('send', 14)} Make Offer</button>
+        </div>
+      </div>`;
+        }).join('');
+      } catch { c.innerHTML = `<div class="empty-state"><div class="es-icon">${getIcon('inbox', 36)}</div><h3>Error</h3><p>Could not load requests.</p></div>`; }
+    }
+    function openOwnerForm(reqId) {
+      APP.selReqId = reqId;
+      const f = document.getElementById('owner-offer-form'); f.style.display = 'block';
+      f.scrollIntoView({ behavior: 'smooth' });
+    }
+    async function submitOwnerOffer() {
+      if (!APP.selReqId) { showToast('Select a request first.'); return; }
+      const rate = parseFloat(document.getElementById('o-rate').value) || 1200;
+      const time = document.getElementById('o-time').value || '07:00';
+      const unit = document.getElementById('o-unit').value || 'bigha';
+      if (rate > 5000) { showToast('Rate seems too high. Please check.'); return; }
+      try {
+        const res = await api('/api/offer/submit', 'POST', { request_id: APP.selReqId, responder_id: APP.userId, proposed_time: time, rate, rate_unit: unit });
+        showToast(`Offer Sent! ₹${rate}/${unit} · Total: ₹${res.total}`);
+        document.getElementById('owner-offer-form').style.display = 'none';
+        loadOwnerRequests();
+      } catch { showToast('Could not send offer. Try again.'); }
+    }
+
+    /* ═══════ METRICS ═══════ */
+    async function loadMetrics() {
+      try { const m = await api('/api/metrics'); const el = document.getElementById('st-done'); if (el) el.textContent = m.completed || 0; } catch { }
+    }
+
+    /* ═══════ ROLE ═══════ */
+    function toggleRole() {
+      const roleChip = document.getElementById('role-chip');
+      if (APP.role === 'farmer') {
+        APP.role = 'owner'; APP.userId = 'owner_01';
+        roleChip.innerHTML = `${getIcon('owner', 13)} Owner`;
+        goScreen('sc-owner'); loadOwnerRequests(); setTab('tab-owner');
+      } else {
+        APP.role = 'farmer'; APP.userId = 'farmer_01';
+        roleChip.innerHTML = `${getIcon('farmer', 13)} Farmer`;
+        goScreen('sc-home'); setTab('tab-home');
+      }
+    }
+
+    /* ═══════ DIRECT VOICE & SEARCH (LOW LATENCY + TTS CONFIRMATION) ═══════ */
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let isVoiceRecording = false;
+    let recordingStream = null;
+    let silenceTimer = null;
+    let audioCtx = null;
+    let audioAnalyser = null;
+    let speechCheckInterval = null;
+
+    // Web Audio Chimes (0ms latency, 100% offline)
+    function playAudioTone(type) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'start') {
+          // Rising beep (440Hz -> 880Hz)
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.1);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'stop') {
+          // Soft falling tone (880Hz -> 440Hz)
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.exponentialRampToValueAtTime(440, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'success') {
+          // Cheerful chord
+          [523.25, 659.25, 783.99].forEach(freq => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.frequency.setValueAtTime(freq, now);
+            g.gain.setValueAtTime(0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            o.start(now);
+            o.stop(now + 0.3);
+          });
+        }
+      } catch (e) {
+        console.warn("Audio tone error:", e);
+      }
+    }
+
+    // Spoken Voice Output (TTS) in user's language
+    function speakVoiceConfirmation(message, lang) {
+      if (!window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(message);
+        const bcpMap = {
+          hi: 'hi-IN', en: 'en-IN', mr: 'mr-IN', bn: 'bn-IN',
+          ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN',
+          gu: 'gu-IN', pa: 'pa-IN', or: 'or-IN', as: 'as-IN', ur: 'ur-IN'
+        };
+        const targetLang = bcpMap[lang] || 'hi-IN';
+        utter.lang = targetLang;
+        utter.rate = 1.0;
+        utter.pitch = 1.0;
+
+        const voices = window.speechSynthesis.getVoices();
+        const match = voices.find(v => v.lang === targetLang || v.lang.replace('_', '-').startsWith(targetLang.split('-')[0]));
+        if (match) utter.voice = match;
+
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        console.warn("TTS error:", e);
+      }
+    }
+
+    async function toggleVoiceRecording() {
+      if (isVoiceRecording) {
+        stopVoiceRecording();
+        return;
+      }
+      startVoiceRecording();
+    }
+
+    async function startVoiceRecording() {
+      const input = document.getElementById('home-search-input');
+      const micBtn = document.getElementById('home-mic-btn');
+      const heroBtn = document.getElementById('hero-voice-btn');
+      const bar = document.getElementById('home-search-form');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("Microphone not supported in this browser. Please type in search bar.");
+        if (input) input.focus();
+        return;
+      }
+
+      try {
+        playAudioTone('start');
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recordingStream = stream;
+        audioChunks = [];
+
+        let mimeType = 'audio/webm';
+        if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
+          mimeType = 'audio/webm;codecs=opus';
+        } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
+          mimeType = 'audio/mp4';
+        } else if (MediaRecorder.isTypeSupported('audio/ogg')) {
+          mimeType = 'audio/ogg';
+        }
+
+        mediaRecorder = new MediaRecorder(stream, { mimeType });
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) {
+            audioChunks.push(e.data);
+          }
+        };
+
+        mediaRecorder.onstop = async () => {
+          playAudioTone('stop');
+          if (recordingStream) {
+            recordingStream.getTracks().forEach(t => t.stop());
+            recordingStream = null;
+          }
+          if (speechCheckInterval) {
+            clearInterval(speechCheckInterval);
+            speechCheckInterval = null;
+          }
+
+          if (audioChunks.length === 0) {
+            resetVoiceUI();
+            return;
+          }
+
+          showToast("Transcribing your voice…");
+          if (input) input.placeholder = "Transcribing voice…";
+
+          const audioBlob = new Blob(audioChunks, { type: mimeType });
+          const formData = new FormData();
+          formData.append('file', audioBlob, 'recording.webm');
+          formData.append('language', APP.lang || 'hi');
+
+          try {
+            const res = await fetch('/api/voice/transcribe-audio', {
+              method: 'POST',
+              body: formData
+            });
+            const data = await res.json();
+            const text = (data.transcript || '').trim();
+            resetVoiceUI();
+
+            if (text) {
+              if (input) input.value = text;
+              showToast(`Recognized: "${text}"`);
+              handleDirectSearch(null, text);
+            } else {
+              showToast("Could not recognize clear words. Please speak louder or type below.");
+              if (input) input.focus();
+            }
+          } catch (err) {
+            console.error("Transcribe API error:", err);
+            resetVoiceUI();
+            showToast("Speech service error. Please type or tap suggestions.");
+          }
+        };
+
+        mediaRecorder.start(200);
+        isVoiceRecording = true;
+
+        if (bar) bar.classList.add('listening');
+        if (micBtn) {
+          micBtn.classList.add('listening');
+          micBtn.innerHTML = getIcon('stop', 18, '#fff');
+          micBtn.title = "Tap to finish speaking";
+        }
+        if (heroBtn) heroBtn.classList.add('listening');
+        if (input) {
+          input.value = '';
+          input.placeholder = "Listening... Speak now, tap mic to finish (बोलें...)";
+          input.focus();
+        }
+        showToast("Listening... Speak now, tap mic when done.");
+
+        // Smart Silence & Energy Monitoring
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            audioCtx = new Ctx();
+            const source = audioCtx.createMediaStreamSource(stream);
+            audioAnalyser = audioCtx.createAnalyser();
+            audioAnalyser.fftSize = 256;
+            source.connect(audioAnalyser);
+
+            const buffer = new Uint8Array(audioAnalyser.frequencyBinCount);
+            let speechStarted = false;
+            let silenceStartTime = null;
+
+            speechCheckInterval = setInterval(() => {
+              if (!isVoiceRecording) return;
+              audioAnalyser.getByteFrequencyData(buffer);
+              let sum = 0;
+              for (let i = 0; i < buffer.length; i++) sum += buffer[i];
+              let avg = sum / buffer.length;
+
+              if (avg > 12) {
+                speechStarted = true;
+                silenceStartTime = null;
+              } else if (speechStarted) {
+                if (!silenceStartTime) silenceStartTime = Date.now();
+                else if (Date.now() - silenceStartTime > 1400) {
+                  // User spoke and then paused for 1.4s -> finish recording immediately
+                  stopVoiceRecording();
+                }
+              }
+            }, 100);
+          }
+        } catch (e) {
+          console.warn("VAD analyser error:", e);
+        }
+
+        // Max recording ceiling (3.8 seconds total to prevent long dead recordings)
+        if (silenceTimer) clearTimeout(silenceTimer);
+        silenceTimer = setTimeout(() => {
+          if (isVoiceRecording) stopVoiceRecording();
+        }, 3800);
+
+      } catch (err) {
+        console.error("Mic error:", err);
+        resetVoiceUI();
+        if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
+          showToast("Microphone access blocked. Click lock icon in URL bar to allow mic.");
+        } else {
+          showToast("Could not access microphone: " + err.message);
+        }
+      }
+    }
+
+    function stopVoiceRecording() {
+      if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
+      if (speechCheckInterval) { clearInterval(speechCheckInterval); speechCheckInterval = null; }
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+      } else {
+        resetVoiceUI();
+      }
+    }
+
+    function resetVoiceUI() {
+      isVoiceRecording = false;
+      if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
+      if (speechCheckInterval) { clearInterval(speechCheckInterval); speechCheckInterval = null; }
+      const input = document.getElementById('home-search-input');
+      const micBtn = document.getElementById('home-mic-btn');
+      const heroBtn = document.getElementById('hero-voice-btn');
+      const bar = document.getElementById('home-search-form');
+
+      if (bar) bar.classList.remove('listening');
+      if (micBtn) {
+        micBtn.classList.remove('listening');
+        micBtn.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`;
+        micBtn.title = "Tap to speak";
+      }
+      if (heroBtn) heroBtn.classList.remove('listening');
+      if (input && !input.value) {
+        input.placeholder = getStr(APP.lang, 'voice_placeholder') || "Search or speak your request…";
+      }
+    }
+
+    function applySearchQuery(query) {
+      const input = document.getElementById('home-search-input');
+      if (input) input.value = query;
+      goScreen('sc-home');
+      handleDirectSearch(null, query);
+    }
+
+    function voiceFillPageForm() {
+      goScreen('sc-home');
+      toggleVoiceRecording();
+    }
+
+    async function handleDirectSearch(e, customText) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('home-search-input');
+      const text = (customText || (input ? input.value : '')).trim();
+      if (!text) {
+        showToast("Please enter or speak a request.");
+        if (input) input.focus();
+        return;
+      }
+
+      showToast("Processing: " + text + "…");
+      try {
+        const res = await api('/api/extract', 'POST', {
+          transcript: text,
+          language: APP.lang,
+          session_id: APP.sid
+        });
+        const ex = res.extracted;
+        playAudioTone('success');
+
+        if (ex.req_type === 'equipment' && ex.equipment_types && ex.equipment_types.length) {
+          setChips('eq-chips', ex.equipment_types);
+          if (ex.date && ex.date.match(/\d{4}-\d{2}-\d{2}/)) document.getElementById('eq-date').value = ex.date;
+          if (ex.time_slot) document.getElementById('eq-time').value = ex.time_slot;
+          if (ex.area_value) document.getElementById('eq-area').value = ex.area_value;
+          if (ex.area_unit) document.getElementById('eq-unit').value = ex.area_unit;
+          goScreen('sc-equipment');
+          setTab('tab-equip');
+
+          const eqName = ex.equipment_types[0];
+          const speakMsg = APP.lang === 'hi' 
+            ? `${eqName} बुकिंग फॉर्म तैयार है। कृपया विवरण जांचें।`
+            : APP.lang === 'mr'
+            ? `${eqName} बुकिंग फॉर्म तयार आहे.`
+            : APP.lang === 'bn'
+            ? `${eqName} বুকিং ফর্ম প্রস্তুত।`
+            : `${eqName.charAt(0).toUpperCase() + eqName.slice(1)} booking form is ready. Please review details.`;
+          
+          showToast("Matched equipment: " + eqName);
+          speakVoiceConfirmation(speakMsg, APP.lang);
+
+        } else if (ex.req_type === 'labour' && ex.labour_count) {
+          if (ex.task) setChips('task-chips', [ex.task]);
+          if (ex.crop) setChips('crop-chips', [ex.crop]);
+          APP.stepVals['lb-count'] = ex.labour_count;
+          document.getElementById('lb-count').textContent = ex.labour_count;
+          if (ex.date && ex.date.match(/\d{4}-\d{2}-\d{2}/)) document.getElementById('lb-date').value = ex.date;
+          goScreen('sc-labour');
+          setTab('tab-labour');
+
+          const count = ex.labour_count;
+          const speakMsg = APP.lang === 'hi'
+            ? `${count} मजदूरों के लिए अनुरोध फॉर्म तैयार है।`
+            : APP.lang === 'mr'
+            ? `${count} मजुरांसाठी फॉर्म तयार आहे.`
+            : APP.lang === 'bn'
+            ? `${count} জন শ্রমিকের জন্য ফর্ম প্রস্তুত।`
+            : `Booking form for ${count} farm workers is ready.`;
+
+          showToast("Matched labour: " + count + " workers");
+          speakVoiceConfirmation(speakMsg, APP.lang);
+
+        } else {
+          const lower = text.toLowerCase();
+          if (lower.includes('labour') || lower.includes('mazdoor') || lower.includes('worker') || lower.includes('log') || lower.includes('aadmi')) {
+            goScreen('sc-labour');
+            setTab('tab-labour');
+            const speakMsg = APP.lang === 'hi' ? "मजदूर बुकिंग फॉर्म खोला गया है।" : "Labour booking form opened.";
+            showToast(speakMsg);
+            speakVoiceConfirmation(speakMsg, APP.lang);
+          } else {
+            setChips('eq-chips', ['tractor']);
+            goScreen('sc-equipment');
+            setTab('tab-equip');
+            const speakMsg = APP.lang === 'hi' ? "उपकरण बुकिंग फॉर्म खोला गया है।" : "Equipment booking form opened.";
+            showToast(speakMsg);
+            speakVoiceConfirmation(speakMsg, APP.lang);
+          }
+        }
+      } catch (err) {
+        console.error("Extract API failed:", err);
+        const lower = text.toLowerCase();
+        if (lower.includes('labour') || lower.includes('mazdoor') || lower.includes('worker') || lower.includes('log')) {
+          goScreen('sc-labour');
+          setTab('tab-labour');
+        } else {
+          setChips('eq-chips', ['tractor']);
+          goScreen('sc-equipment');
+          setTab('tab-equip');
+        }
+        showToast("Opened matching booking form for: " + text);
+      }
+    }
+
+    function applySearchQuery(query) {
+      const input = document.getElementById('home-search-input');
+      if (input) input.value = query;
+      goScreen('sc-home');
+      handleDirectSearch(null, query);
+    }
+
+    function voiceFillPageForm() {
+      goScreen('sc-home');
+      toggleVoiceRecording();
+    }
+
+    async function handleDirectSearch(e, customText) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('home-search-input');
+      const text = (customText || (input ? input.value : '')).trim();
+      if (!text) {
+        showToast("Please enter or speak a request.");
+        if (input) input.focus();
+        return;
+      }
+
+      showToast("Processing: " + text + "…");
+      try {
+        const res = await api('/api/extract', 'POST', {
+          transcript: text,
+          language: APP.lang,
+          session_id: APP.sid
+        });
+        const ex = res.extracted;
+        if (ex.req_type === 'equipment' && ex.equipment_types && ex.equipment_types.length) {
+          setChips('eq-chips', ex.equipment_types);
+          if (ex.date && ex.date.match(/\d{4}-\d{2}-\d{2}/)) document.getElementById('eq-date').value = ex.date;
+          if (ex.time_slot) document.getElementById('eq-time').value = ex.time_slot;
+          if (ex.area_value) document.getElementById('eq-area').value = ex.area_value;
+          if (ex.area_unit) document.getElementById('eq-unit').value = ex.area_unit;
+          goScreen('sc-equipment');
+          setTab('tab-equip');
+          showToast("Matched equipment details for: " + text);
+        } else if (ex.req_type === 'labour' && ex.labour_count) {
+          if (ex.task) setChips('task-chips', [ex.task]);
+          if (ex.crop) setChips('crop-chips', [ex.crop]);
+          APP.stepVals['lb-count'] = ex.labour_count;
+          document.getElementById('lb-count').textContent = ex.labour_count;
+          if (ex.date && ex.date.match(/\d{4}-\d{2}-\d{2}/)) document.getElementById('lb-date').value = ex.date;
+          goScreen('sc-labour');
+          setTab('tab-labour');
+          showToast("Matched labour details for: " + text);
+        } else {
+          const lower = text.toLowerCase();
+          if (lower.includes('labour') || lower.includes('mazdoor') || lower.includes('worker') || lower.includes('log')) {
+            goScreen('sc-labour');
+            setTab('tab-labour');
+          } else {
+            setChips('eq-chips', ['tractor']);
+            goScreen('sc-equipment');
+            setTab('tab-equip');
+          }
+          showToast("Opened matching booking form for: " + text);
+        }
+      } catch (err) {
+        console.error("Extract API failed:", err);
+        const lower = text.toLowerCase();
+        if (lower.includes('labour') || lower.includes('mazdoor') || lower.includes('worker') || lower.includes('log')) {
+          goScreen('sc-labour');
+          setTab('tab-labour');
+        } else {
+          setChips('eq-chips', ['tractor']);
+          goScreen('sc-equipment');
+          setTab('tab-equip');
+        }
+        showToast("Opened booking form.");
+      }
+    }
+
+    /* ═══════ FIELD VOICE ═══════ */
+    let fieldRecog = null;
+    function voiceFill(evt, fieldId) {
+      if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) { showToast('Voice not supported. Please type.'); return; }
+      const btn = evt.currentTarget || evt.target;
+      if (fieldRecog) { try { fieldRecog.stop(); } catch { } fieldRecog = null; btn.classList.remove('active'); return; }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      fieldRecog = new SR(); fieldRecog.lang = APP.bcp; fieldRecog.interimResults = false;
+      btn.classList.add('active');
+      fieldRecog.onresult = e => {
+        const text = e.results[0][0].transcript; const nums = text.match(/[\d.]+/);
+        const inp = document.getElementById(fieldId);
+        if (inp) { if (inp.type === 'number' && nums) inp.value = nums[0]; else inp.value = text; }
+        btn.classList.remove('active'); fieldRecog = null;
+        showToast(' Filled: ' + (inp ? inp.value : text));
+      };
+      fieldRecog.onerror = ev => { btn.classList.remove('active'); fieldRecog = null; if (ev.error === 'not-allowed') showToast('Mic access denied. Please allow microphone in settings.'); };
+      fieldRecog.onend = () => { btn.classList.remove('active'); fieldRecog = null; };
+      fieldRecog.start();
+    }
+
+    /* ═══════ OFFLINE ═══════ */
+    window.addEventListener('online', () => document.getElementById('offline-bar').style.display = 'none');
+    window.addEventListener('offline', () => document.getElementById('offline-bar').style.display = 'block');
+
+    /* ═══════ RESTORE LANG ═══════ */
+    (() => { try { const s = localStorage.getItem('ks_lang'); if (s) { const c = document.querySelector(`.lc[data-lang="${s}"]`); if (c) c.click(); } } catch { } })();
+
+    /* spin keyframe */
+    const style = document.createElement('style'); style.textContent = '@keyframes spin{to{transform:rotate(360deg)}}'; document.head.appendChild(style);
+  </script>
+</body>
+
+</html>

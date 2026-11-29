@@ -1,0 +1,21 @@
+services:
+  kisansaathi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: kisansaathi-app
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - BHASHINI_USER_ID=${BHASHINI_USER_ID:-}
+      - BHASHINI_ULCA_KEY=${BHASHINI_ULCA_KEY:-}
+      - BHASHINI_INFERENCE_KEY=${BHASHINI_INFERENCE_KEY:-}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
